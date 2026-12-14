@@ -1,0 +1,31 @@
+{
+  "name": "@umbrella/mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Umbrella Dota 2 scripting platform with luatool integration",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('dist/index.js', '755')\"",
+    "prepare": "npm run build",
+    "watch": "tsc --watch"
+  },
+  "keywords": [
+    "mcp",
+    "umbrella",
+    "dota2",
+    "lua",
+    "scripting"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  },
+  "bin": {
+    "umbrella-mcp": "./dist/index.js"
+  }
+}

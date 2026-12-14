@@ -1,0 +1,143 @@
+# Discord Post - Umbrella MCP Development Kit v1.0.0
+
+---
+
+**[RU]**
+
+**Umbrella MCP Development Kit** - полный набор инструментов разработки для Umbrella Dota 2 с AI-поддержкой.
+
+**Что внутри:**
+✅ 72 модуля API документации (NPC, Entity, Render, Menu, Ability и др.)
+✅ 7 подробных гайдов (qLocalization, qMCP интеграция, menu, style и др.)
+✅ 3 готовых примера скриптов (debug tool, auto phase boots, debugging)
+✅ MCP сервер для Claude Code интеграции
+✅ luatool.exe интеграция (check, data, new, migrate)
+✅ qMCP runtime bridge включен (Lua↔AI в игре)
+✅ Автоматическая установка через setup.ps1
+
+**Преимущества над официальной документацией:**
+📚 Больше документации - 72 vs ~60 модулей
+💡 Готовые примеры скриптов - 3 полных примера
+🛠️ Инструменты разработки - luatool.exe + MCP сервер
+🤖 AI интеграция - работает с Claude Code
+📖 Структурированные гайды - 7 подробных гайдов
+⚡ Быстрая установка - один скрипт setup.ps1
+🌐 Двуязычность - полная поддержка EN + RU
+
+**Установка:**
+1. Распакуйте архив
+2. Запустите setup.ps1
+3. Перезапустите Claude Code (если используете)
+4. Готово! Используйте MCP инструменты
+
+**MCP Инструменты:**
+• `umbrella_check` - проверка скрипта (синтаксис, API, локализация)
+• `umbrella_data` - получение игровых данных (способности, предметы, юниты)
+• `umbrella_new` - создание нового скрипта с шаблоном
+• `umbrella_migrate` - миграция старого скрипта на qLocalizer
+• `umbrella_version` - версия luatool.exe
+• `umbrella_get_api` - получение API документации модуля
+
+**Интеграция с qMCP:**
+Этот kit ДОПОЛНЯЕТ qMCP runtime bridge:
+- **Umbrella MCP Kit** = Инструменты разработки (вне игры)
+- **qMCP** = Runtime bridge (внутри игры)
+Используйте оба для полного workflow: пишите с Kit → тестируйте с qMCP!
+
+**Workflow:**
+1. Пишите скрипты в Claude Code с Kit документацией
+2. Проверяйте через umbrella_check
+3. Деплоите в игру
+4. Тестируйте с qMCP runtime bridge
+5. Фиксите и итерируйте
+
+**Статистика:**
+📊 99 файлов
+📄 72 API модуля
+📖 7 гайдов (40+ KB)
+💡 3 примера (700+ строк)
+📦 194 KB (без node_modules)
+
+**Лицензия:** MIT
+
+---
+
+**[EN]**
+
+**Umbrella MCP Development Kit** - complete development toolkit for Umbrella Dota 2 with AI-powered assistance.
+
+**What's Included:**
+✅ 72 API documentation modules (NPC, Entity, Render, Menu, Ability, etc.)
+✅ 7 comprehensive guides (qLocalization, qMCP integration, menu, style, etc.)
+✅ 3 working script examples (debug tool, auto phase boots, debugging)
+✅ MCP server for Claude Code integration
+✅ luatool.exe integration (check, data, new, migrate)
+✅ qMCP runtime bridge included (Lua↔AI in-game)
+✅ Automated installation via setup.ps1
+
+**Advantages Over Official Documentation:**
+📚 More documentation - 72 vs ~60 modules
+💡 Ready script examples - 3 complete examples
+🛠️ Development tools - luatool.exe + MCP server
+🤖 AI integration - works with Claude Code
+📖 Structured guides - 7 detailed guides
+⚡ Quick installation - one-script setup.ps1
+🌐 Bilingual - full EN + RU support
+
+**Installation:**
+1. Extract archive
+2. Run setup.ps1
+3. Restart Claude Code (if using)
+4. Done! Use MCP tools
+
+**MCP Tools:**
+• `umbrella_check` - validate script (syntax, API, localization)
+• `umbrella_data` - get game data (abilities, items, units)
+• `umbrella_new` - create new script with template
+• `umbrella_migrate` - migrate old script to qLocalizer
+• `umbrella_version` - check luatool.exe version
+• `umbrella_get_api` - get API documentation for module
+
+**Integration with qMCP:**
+This kit COMPLEMENTS qMCP runtime bridge:
+- **Umbrella MCP Kit** = Development tools (outside game)
+- **qMCP** = Runtime bridge (inside game)
+Use both for complete workflow: write with Kit → test with qMCP!
+
+**Workflow:**
+1. Write scripts in Claude Code with Kit documentation
+2. Validate via umbrella_check
+3. Deploy to game
+4. Test with qMCP runtime bridge
+5. Fix and iterate
+
+**Statistics:**
+📊 99 files
+📄 72 API modules
+📖 7 guides (40+ KB)
+💡 3 examples (700+ lines)
+📦 194 KB (without node_modules)
+
+**License:** MIT
+
+---
+
+#dota2 #umbrella #mcp #ai #development
+
+**Файл:** Umbrella-MCP-DevKit-v1.0.zip
+
+**GitHub:** [ссылка на репозиторий]
+**Документация:** README.md внутри архива
+**Поддержка:** GitHub Issues
+
+---
+
+**Благодарности:**
+- Umbrella Team - за платформу
+- qfun - за qLocalizer
+- nie & co - за qMCP runtime bridge
+- flatixxx - за вдохновение структурой документации
+
+---
+
+**Это НЕ драма - это улучшение. Показываем как ДОЛЖНА выглядеть документация для новичков! 🚀**

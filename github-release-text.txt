@@ -1,0 +1,263 @@
+# Umbrella MCP Development Kit v1.0.0
+
+> **Complete AI-powered development toolkit for Umbrella Dota 2 Lua scripting**
+
+**Released:** December 13, 2026
+
+---
+
+## 🎉 What's New
+
+First public release of Umbrella MCP Development Kit - a comprehensive development environment for Umbrella Dota 2 scripting with Claude Code integration.
+
+## 📦 What's Included
+
+### Documentation
+- **72 API modules** - Complete Umbrella API reference
+- **7 comprehensive guides** - qLocalization, qMCP integration, menu system, styling, game data, pills
+- **3 working examples** - Debug tool, auto phase boots, simple debugging
+
+### Tools
+- **MCP Server** - 6 tools for Claude Code integration
+- **luatool.exe** - Umbrella development utility (133 KB)
+- **qMCP Runtime Bridge** - Lua↔MCP bridge for in-game AI (included)
+
+### Infrastructure
+- **setup.ps1** - Automated installation script
+- **GitHub ready** - Templates, LICENSE, CONTRIBUTING
+- **Professional structure** - Ready for collaboration
+
+## 🚀 Quick Start
+
+```powershell
+# 1. Download and extract
+Expand-Archive Umbrella-MCP-DevKit-v1.0.zip
+
+# 2. Run setup
+cd umbrella-mcp-kit
+.\setup.ps1
+
+# 3. Use in Claude Code
+# MCP tools are now available!
+```
+
+## 🛠️ MCP Tools
+
+| Tool | Description |
+|------|-------------|
+| `umbrella_check` | Validate script syntax, API usage, localization |
+| `umbrella_data` | Get game data (abilities, items, units) |
+| `umbrella_new` | Create new script with qLocalizer template |
+| `umbrella_migrate` | Migrate old script to modern patterns |
+| `umbrella_version` | Check luatool.exe version |
+| `umbrella_get_api` | Get API documentation for module |
+
+## 📚 Documentation Highlights
+
+### API Documentation (72 Modules)
+
+**Core Modules:**
+- NPC (20KB) - Hero and unit manipulation
+- Entity (8KB) - Base entity operations
+- Render (19KB) - Modern rendering API
+- Menu (30KB) - Complete menu system
+- Ability (9KB) - Ability casting and info
+- GameRules (4KB) - Game state and rules
+- And 66 more modules!
+
+**Complete List:** `docs/API/`
+
+### Guides (7 Guides, 40KB+)
+
+1. **qlocalization-reference.md** - Complete qLocalizer guide
+2. **qmcp-integration.md** - How to use qMCP runtime bridge
+3. **localization.md** - Localization best practices
+4. **menu.md** - Menu system patterns
+5. **style.md** - UI styling guidelines
+6. **game-data.md** - Working with game data
+7. **pill.md** - Creating pill UI elements
+
+### Examples (3 Scripts, 700+ Lines)
+
+1. **01-debug-script.lua** (500+ lines) - Comprehensive debugging tool
+2. **02-example-script.lua** (200+ lines) - Feature demonstrations
+3. **03-debugging.lua** (20 lines) - Simple debugging example
+
+## 🔗 Integration with qMCP
+
+This kit **complements** qMCP runtime bridge:
+
+| Tool | Purpose | Usage |
+|------|---------|-------|
+| **Umbrella MCP Kit** | Development tools outside game | Write & validate scripts in Claude Code |
+| **qMCP Runtime** | AI bridge inside game | Test & debug during gameplay |
+
+**Combined Workflow:**
+1. Write with Umbrella MCP Kit + Claude Code
+2. Validate with `umbrella_check`
+3. Deploy to game scripts folder
+4. Test with qMCP runtime bridge
+5. Debug with real-time logs
+6. Fix and iterate
+
+## 📊 Statistics
+
+- **Files:** 99
+- **API Modules:** 72
+- **Guides:** 7 (40+ KB)
+- **Examples:** 3 (700+ lines)
+- **MCP Tools:** 6
+- **Package Size:** 194 KB (without node_modules)
+- **Lines of Documentation:** 10,000+
+
+## ✅ Features
+
+### For Developers
+- ✅ Complete API documentation with examples
+- ✅ luatool.exe integration (check, data, new, migrate)
+- ✅ qLocalizer included with comprehensive guide
+- ✅ Working script examples
+- ✅ Best practices and patterns
+
+### For AI Integration
+- ✅ MCP server for Claude Code
+- ✅ 6 development tools
+- ✅ CLAUDE.md for AI assistants (13KB)
+- ✅ .claude/SKILL.md for quick reference
+- ✅ Structured for AI understanding
+
+### For Community
+- ✅ GitHub ready structure
+- ✅ MIT License
+- ✅ Contributing guidelines
+- ✅ Issue/PR templates
+- ✅ Professional documentation
+
+## 🎯 Advantages Over Official Docs
+
+| Feature | Official Docs | Umbrella MCP Kit |
+|---------|--------------|------------------|
+| API Coverage | Scattered | ✅ 72 modules organized |
+| Examples | Minimal | ✅ 3 production scripts |
+| AI Integration | None | ✅ MCP server + Claude Code |
+| Auto Setup | Manual | ✅ setup.ps1 script |
+| Game Data | Manual lookup | ✅ luatool.exe integration |
+| Validation | In-game only | ✅ Pre-flight checks |
+| Localization | Manual | ✅ qLocalizer + guide |
+| Bilingual | English only | ✅ English + Russian |
+
+## 🔧 Requirements
+
+- **Node.js** v20+ (for MCP server)
+- **Umbrella** (Dota 2 cheat platform)
+- **Claude Code** (optional, for AI integration)
+- **Windows** 10/11
+
+## 📥 Installation
+
+### Automated (Recommended)
+
+```powershell
+.\setup.ps1
+```
+
+### Manual
+
+```powershell
+# 1. Build MCP server
+cd MCP/server
+npm install
+npm run build
+
+# 2. Configure Claude Code
+# Add to .claude/settings.json:
+{
+  "mcpServers": {
+    "umbrella": {
+      "command": "node",
+      "args": ["path/to/MCP/server/dist/index.js"]
+    }
+  }
+}
+```
+
+## 📖 Usage
+
+### In Claude Code
+
+```
+You: "Create a script that shows enemy HP bars"
+
+Claude: [Uses umbrella_new to create template]
+        [Uses umbrella_get_api for Render/NPC modules]
+        [Writes script with qLocalizer]
+        [Uses umbrella_check to validate]
+
+        Script ready: enemy_hp_bars.lua
+```
+
+### With luatool.exe
+
+```powershell
+# Check script
+luatool.exe check "script.lua"
+
+# Get ability data
+luatool.exe data ability pudge_meat_hook
+
+# Create new script
+luatool.exe new "new_script.lua" --prefix NS
+```
+
+## 🐛 Known Issues
+
+None currently reported.
+
+## 🗺️ Roadmap
+
+- [ ] Add more script examples
+- [ ] Extend API documentation with advanced patterns
+- [ ] Create video tutorials
+- [ ] Add Deadlock support (framework ready via qMCP)
+- [ ] Community contributions
+
+## 🙏 Acknowledgments
+
+- **Umbrella Team** - For the amazing platform
+- **qfun (qfun_g9s)** - For qLocalizer library
+- **nie & oO (internetfanat, internetenemy)** - For qMCP runtime bridge
+- **flatixxx** - For documentation structure inspiration
+- **Community** - For feedback and support
+
+## 📞 Support
+
+- **Issues:** [GitHub Issues](https://github.com/yourusername/umbrella-mcp-kit/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/yourusername/umbrella-mcp-kit/discussions)
+- **Discord:** Umbrella Discord Server
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file
+
+---
+
+## 📦 Download
+
+**Umbrella-MCP-DevKit-v1.0.zip** (194 KB)
+
+**SHA256 Checksum:**
+```
+[Generate after final ZIP creation]
+```
+
+---
+
+**This is not drama - this is improvement. Showing how documentation SHOULD be done for beginners! 🚀**
+
+## 🌟 Star the Project
+
+If this kit helped you, please consider giving it a ⭐ on GitHub!
+
+---
+
+**Happy Scripting! 🎮**

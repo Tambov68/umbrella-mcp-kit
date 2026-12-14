@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.js.map
+*.d.ts.map
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+debug.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Testing
+coverage/
+.nyc_output/
+
+# Backups
+*.bak
+*.backup
+*~
+
+# User-specific
+.claude/settings.local.json
+secrets/
+credentials/
+
+# MCP Runtime
+MCP/runtime/qmcp/logs/
+MCP/runtime/qmcp/*.log
+
+# Extracted archives
+temp_*/
+extracted_*/
+qmcp_temp/
+
+# Build artifacts
+*.exe.backup
+*.dll.backup
