@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { annotations, availability } from "./windguild.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -20,7 +21,7 @@ const __dirname = dirname(__filename);
 
 // Path to luatool.exe (relative to MCP server)
 const LUATOOL_PATH = join(__dirname, "../../runtime/luatool.exe");
-const API_DOCS_PATH = join(__dirname, "../../docs/API");
+const API_DOCS_PATH = join(__dirname, "../../../docs/API");
 
 class UmbrellaMCPServer {
   private server: Server;
@@ -29,7 +30,7 @@ class UmbrellaMCPServer {
     this.server = new Server(
       {
         name: "umbrella-mcp-server",
-        version: "1.0.0",
+        version: "1.1.0",
       },
       {
         capabilities: {
@@ -140,6 +141,16 @@ class UmbrellaMCPServer {
           },
         },
         {
+          name: "umbrella_windguild",
+          description: "List Windguild annotations or read a module such as helpers/XHelpers/XNeutralCamps. Omit .lua.",
+          inputSchema: { type: "object", properties: { module: { type: "string" }, start: { type: "integer", minimum: 1 } } },
+        },
+        {
+          name: "umbrella_windguild_status",
+          description: "Read a completed WindguildCheck scan from the configured Umbrella log. No live calls.",
+          inputSchema: { type: "object", properties: { phase: { type: "string", enum: ["latest", "loaded", "game"] } } },
+        },
+        {
           name: "umbrella_get_api",
           description: "Get Umbrella API documentation for a specific module",
           inputSchema: {
@@ -169,6 +180,10 @@ class UmbrellaMCPServer {
             return await this.handleMigrate(request.params.arguments);
           case "umbrella_version":
             return await this.handleVersion();
+          case "umbrella_windguild":
+            return { content: [{ type: "text", text: await annotations(request.params.arguments ?? {}) }] };
+          case "umbrella_windguild_status":
+            return { content: [{ type: "text", text: await availability(request.params.arguments?.phase as string | undefined) }] };
           case "umbrella_get_api":
             return await this.handleGetAPI(request.params.arguments);
           default:
@@ -317,6 +332,7 @@ class UmbrellaMCPServer {
   private async handleGetAPI(args: any) {
     const { module } = args;
 
+    if (typeof module !== "string" || !/^\w+$/.test(module)) throw Error("Invalid API module");
     const apiFilePath = join(API_DOCS_PATH, `${module}.md`);
 
     try {

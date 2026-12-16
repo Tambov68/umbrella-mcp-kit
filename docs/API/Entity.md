@@ -164,3 +164,5 @@ Entity.GetField(entity: CEntity, fieldName: string, [dbgPrint: boolean = false])
   entity: entity to get field from
   fieldName: field name
   dbgPrint: print possible errors
+Entity.SetField(entity: CEntity, fieldName: string, value: any, [dbgPrint: boolean = false]) -> boolean
+  Локальная запись поддерживаемого скалярного поля без вызова обработчиков движка. nil очищает ссылку на сущность. Строки и массивы не поддерживаются.

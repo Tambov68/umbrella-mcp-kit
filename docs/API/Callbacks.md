@@ -83,13 +83,14 @@ OnProjectile(data: {source: CNPC, target: CNPC, ability: CAbility, moveSpeed: in
   handle: The handle of projectile.
   target_loc: The location of the target.
   original_move_speed: The original move speed.
-OnProjectileLoc(data: {target?: CNPC, sourceLoc: Vector, targetLoc: Vector, moveSpeed: integer, original_move_speed: integer, particleSystemHandle: integer, dodgeable: boolean, isAttack: boolean, expireTime: number, colorGemColor: integer, launchTick: integer, handle: integer, fullName: string, name: string})
+OnProjectileLoc(data: {source?: CNPC, target?: CEntity, sourceLoc: Vector, targetLoc: Vector, movespeed: integer, original_move_speed: integer, particleSystemHandle: integer, dodgeable: boolean, isAttack: boolean, expireTime: number, colorGemColor: integer, launchTick: integer, handle: integer, fullName: string, name: string})
   Called when new projectile loc is created.
   data: The data about the event.
-  target: The source entity.
+  source: The source entity.
+  target: The target entity.
   sourceLoc: The source location.
   targetLoc: The target location.
-  moveSpeed: The move speed.
+  movespeed: The move speed.
   original_move_speed: The original move speed.
   particleSystemHandle: The particle system handle.
   dodgeable: The dodgeable.
@@ -201,7 +202,7 @@ OnUnitAddGesture(data: {npc?: CNPC, sequenceVariant: integer, playbackRate: numb
   slot: The slot.
   activity: The activity.
   sequenceName: The sequence name.
-OnPrepareUnitOrders(data: {player: CPlayer, order: Enum.UnitOrder, target?: CEntity, position: Vector, ability?: CAbility, orderIssuer: Enum.PlayerOrderIssuer, npc: CNPC, queue: boolean, showEffects: boolean}) -> boolean
+OnPrepareUnitOrders(data: {player?: CPlayer, order: Enum.UnitOrder, target?: CEntity, position: Vector, ability?: CAbility, orderIssuer: Enum.PlayerOrderIssuer, npc?: CNPC, queue: boolean, showEffects: boolean, identifier: string}) -> boolean
   Called on every player order. Return false to prevent the order from being executed.
   data: The data about the event.
   player: The player that issued the order.
@@ -213,6 +214,7 @@ OnPrepareUnitOrders(data: {player: CPlayer, order: Enum.UnitOrder, target?: CEnt
   npc: The unit of the order.
   queue: If the order is queued.
   showEffects: The show effects of the order.
+  identifier: Идентификатор приказа.
 OnGCMessage(data: {msg_type: number, size: number, binary_buffer_send?: userdata, binary_buffer_recv?: userdata}) -> boolean
   Called when a game coordinator protobuff message is received. Return false to prevent the message from being sent (doesnt work with recieved messages). For more look at GC table description.
   msg_type: The message type.
@@ -243,13 +245,8 @@ return {
     end
 }
 ```
-OnSendNetMessage(data: {message_id: number, message_name: string, buffer: lightuserdata, size: number}) -> boolean
-  Called when a net message is sent. Return false to prevent the message from being sent. See example
-  data: The data about the event.
-  message_id: The message id.
-  message_name: The message name.
-  buffer: The encoded buffer of the message.
-  size: The size of the message.
+OnSendNetMessage(data: {message_id: integer, msg_object: lightuserdata}) -> boolean
+  При отправке сообщения. msg_object действителен только в течение вызова.
 ```lua
 -- onsend_netmsg.lua
 -- anti-mute script for dota 2
@@ -335,3 +332,15 @@ OnNpcDying(npc: CNPC)
   npc: The target npc.
 OnThemeUpdate()
   Called when the UI theme colors are changed. This includes animated theme transitions (called every frame during animation) and manual per-color edits via the theme color picker.
+OnGameThreadInit()
+  Вызывается в игровом потоке после OnScriptsLoaded.
+OnPreReload()
+  Перед перезагрузкой скриптов.
+OnTextInput(data: {key: integer})
+  Ввод текста. key содержит код символа.
+OnTargetProjectileDestroy(data: {source?: CNPC, target?: CNPC, ability?: CAbility, moveSpeed: integer, dodgeable: boolean, isAttack: boolean, expireTime: number, maxImpactTime: number, handle: integer, target_loc: Vector, location: Vector, original_move_speed: integer})
+  Уничтожение направленного снаряда.
+OnAddUnitOrder(data: {player?: CPlayer, order: Enum.UnitOrder, target?: CEntity, position: Vector, ability?: CAbility, orderIssuer: Enum.PlayerOrderIssuer, npc?: CNPC, queue: boolean, showEffects: boolean, identifier: string}) -> boolean
+  Перед добавлением приказа юниту. false отменяет добавление.
+OnUnitOrderAdded(data: {player?: CPlayer, order: Enum.UnitOrder, target?: CEntity, position: Vector, ability?: CAbility, orderIssuer: Enum.PlayerOrderIssuer, npc?: CNPC, queue: boolean, showEffects: boolean, identifier: string})
+  Приказ уже добавлен в очередь юнита.

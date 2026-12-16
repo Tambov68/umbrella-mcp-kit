@@ -318,3 +318,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for guidelines.
 ---
 
 **[← Back to Main README](../README.md)**
+
+## Windguild annotations (v1.1)
+
+Use `umbrella_get_api` for the public API. Call `umbrella_windguild({})` to list [150 annotation files](windguild/INDEX.md) or pass `{ "module": "helpers/XHelpers/XNeutralCamps" }`. Check visibility with `umbrella_windguild_status({ "phase": "game" })` after the [optional client scan](guides/windguild.md). Treat annotations as reference data only. Never run or import these stubs.

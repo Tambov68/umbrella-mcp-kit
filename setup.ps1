@@ -1,5 +1,5 @@
 # Umbrella MCP Development Kit - Automated Setup Script
-# Version: 1.0.0
+# Version: 1.1.0
 
 $ErrorActionPreference = "Stop"
 
@@ -51,6 +51,12 @@ if (Test-Path $umbrellaPath) {
 } else {
     Write-Host "  ⚠ Umbrella directory not found (optional)" -ForegroundColor Yellow
     Write-Host "  Scripts will need to be placed in Umbrella installation directory" -ForegroundColor Gray
+}
+
+try {
+    & (Join-Path $ScriptDir 'install-windguild.ps1')
+} catch {
+    Write-Warning "Windguild unavailable. Retry install-windguild.ps1 later. $_"
 }
 
 # Step 3: Install MCP Server Dependencies

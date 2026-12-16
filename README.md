@@ -2,7 +2,7 @@
 
 > **Professional development toolkit for Umbrella Dota 2 scripting with AI-powered assistance**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/yourusername/umbrella-mcp-kit)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/Tambov68/umbrella-mcp-kit)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Umbrella%20%7C%20Dota%202-orange.svg)](https://umbrella.dev)
 [![Language](https://img.shields.io/badge/language-Lua%205.4-purple.svg)](https://www.lua.org)
@@ -34,7 +34,7 @@
 | **API Documentation** | Complete Umbrella API reference | 72 modules |
 | **Guides** | Detailed how-to guides | 5 guides |
 | **Examples** | Working script examples | 3 scripts |
-| **MCP Server** | AI integration tools | 6 tools |
+| **MCP Server** | AI integration tools | 8 tools |
 | **luatool.exe** | Umbrella development utility | 133 KB |
 | **Total Documentation** | Lines of documentation | 10,000+ |
 
@@ -161,7 +161,7 @@ All 72 API modules are documented in [`docs/API/`](docs/API):
 
 ## 🤖 MCP Server Tools
 
-The MCP server provides 6 tools for AI-powered development:
+The MCP server provides 8 tools for AI-powered development:
 
 ### 1. `umbrella_check`
 Check Lua script for syntax errors, API usage, and localization issues.
@@ -221,6 +221,13 @@ umbrella_get_api({
 ```
 
 ---
+
+
+## Windguild annotations (v1.1)
+
+Use `umbrella_get_api` for the public API. Call `umbrella_windguild({})` to list [150 annotation files](docs/windguild/INDEX.md) or pass `{ "module": "helpers/XHelpers/XNeutralCamps" }`. Check visibility with `umbrella_windguild_status({ "phase": "game" })` after the [optional client scan](docs/guides/windguild.md). Treat annotations as reference data only. Never run or import these stubs.
+
+See the [installation and scan guide](docs/guides/windguild.md) for offline installation and log configuration.
 
 ## 🎓 Usage Examples
 
@@ -343,8 +350,8 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/umbrella-mcp-kit/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/umbrella-mcp-kit/discussions)
+- **Issues**: [GitHub Issues](https://github.com/Tambov68/umbrella-mcp-kit/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/Tambov68/umbrella-mcp-kit/discussions)
 - **Discord**: [Umbrella Discord Server](https://umbrella.dev/discord)
 
 ---

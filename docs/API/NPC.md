@@ -498,3 +498,7 @@ NPC.GetModifierPropertyHighest(npc: CNPC, property: Enum.ModifierFunction) -> nu
   Returns the hieghest property value for the CNPC.
   npc: The target NPC.
   property: Property enum.
+NPC.GetBuffEffectivenessOverride(npc: CNPC) -> number
+  Исходное значение переопределения эффективности эффектов.
+NPC.GetRingRadius(npc: CNPC) -> number
+  Радиус кольца юнита.

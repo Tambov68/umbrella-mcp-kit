@@ -54,7 +54,7 @@ GameRules.GetBadScanCD() -> number
   Returns game time when next dire scan will be available.
 GameRules.GetGoodScanCharges() -> integer
   Returns current radiant scan charges.
-GameRules.GetGoodScanCharges() -> integer
+GameRules.GetBadScanCharges() -> integer
   Returns current dire scan charges.
 GameRules.GetStockCount(item_id: integer, [team: Enum.TeamNum = Enum.TeamNum.TEAM_RADIANT]) -> integer
   ! Item id can be found in assets/data/items.json file in cheat folder.
