@@ -152,3 +152,5 @@ Ability.ChargeRestoreTimeRemaining(ability: CAbility) -> integer
   Returns the remaining time for the next charge to restore.
 Ability.GetKeybind(ability: CAbility) -> string
   Returns the keybind of the ability.
+Ability.IsFrozenCooldown(ability: CAbility) -> boolean
+  true, пока отсчёт перезарядки заморожен.

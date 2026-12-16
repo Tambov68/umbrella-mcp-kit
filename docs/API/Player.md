@@ -93,3 +93,9 @@ Player.GetAssignedHero(player: CPlayer) -> CHero|nil
 Player.GetActiveAbility(player: CPlayer) -> CAbility|nil
   Returns player's active ability.
   player: The target player.
+Player.GetQueryUnit(player: CPlayer) -> CNPC|nil
+  Юнит, сведения о котором просматривает игрок.
+Player.SetQueryUnit(unit: CNPC) -> boolean
+  Меняет юнита в HUD локального игрока, сохраняя выделение.
+Player.GetClickBehaviors() -> Enum.CLICK_BEHAVIORS
+  Текущий режим клика. Без локального игрока возвращает DOTA_CLICK_BEHAVIOR_NONE.

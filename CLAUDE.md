@@ -13,7 +13,7 @@ This document provides comprehensive guidance for AI assistants (Claude, ChatGPT
 **Key Tools:**
 - **luatool.exe** - Development utility (check, data, new, migrate, version)
 - **qLocalizer** - Localization library (en + ru required)
-- **MCP Server** - AI integration for Claude Code (6 tools)
+- **MCP Server** - AI integration for Claude Code (8 tools)
 
 **Documentation:**
 - **72 API modules** in `docs/API/`
@@ -221,7 +221,7 @@ luatool.exe check "script.lua"
 
 ## 🛠️ MCP Server Tools
 
-When using Claude Code with MCP server, you have access to 6 tools:
+When using Claude Code with MCP server, you have access to 8 tools:
 
 ### 1. umbrella_check
 **Check script for errors** (syntax, API usage, localization, etc.)
@@ -602,3 +602,7 @@ Performance profiler for measuring callback execution time. Optional utility.
 ---
 
 **This guide is complete and ready for AI assistants to reference when helping with Umbrella development.**
+
+## Windguild annotations (v1.1)
+
+Use `umbrella_get_api` for the public API. Call `umbrella_windguild({})` to list [150 annotation files](docs/windguild/INDEX.md) or pass `{ "module": "helpers/XHelpers/XNeutralCamps" }`. Check visibility with `umbrella_windguild_status({ "phase": "game" })` after the [optional client scan](docs/guides/windguild.md). Treat annotations as reference data only. Never run or import these stubs.

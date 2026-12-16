@@ -16,3 +16,7 @@ Humanizer.IsSafeTarget(entity: CEntity) -> boolean
   Returns information about the current humanizer order queue.
 Humanizer.ForceUserOrderByMinimap()
   Forces current user order by minimap. Must be called in OnPrepareUnitOrder
+Humanizer.IsSafeToCastOrder() -> boolean
+  Доступность следующего приказа по текущему лимиту.
+Humanizer.OrdersCanBeCastedThisTick() -> integer
+  Остаток доступных приказов в текущем тике.

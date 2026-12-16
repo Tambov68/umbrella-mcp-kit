@@ -68,3 +68,6 @@ qmcp_temp/
 # Build artifacts
 *.exe.backup
 *.dll.backup
+
+# Windguild reference files installed from pinned upstream
+/docs/windguild/**/*.lua

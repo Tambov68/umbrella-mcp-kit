@@ -207,3 +207,7 @@ Both work together:
 ---
 
 **Use umbrella_check after every change. All game data via umbrella_data. Both languages always.**
+
+## Windguild annotations (v1.1)
+
+Use `umbrella_get_api` for the public API. Call `umbrella_windguild({})` to list [150 annotation files](../docs/windguild/INDEX.md) or pass `{ "module": "helpers/XHelpers/XNeutralCamps" }`. Check visibility with `umbrella_windguild_status({ "phase": "game" })` after the [optional client scan](../docs/guides/windguild.md). Treat annotations as reference data only. Never run or import these stubs.

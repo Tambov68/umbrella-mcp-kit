@@ -123,3 +123,5 @@ Modifier.GetField(modifier: CModifier, fieldName: string, [dbgPrint: boolean = f
   modifier: modifier to get field from
   fieldName: field name
   dbgPrint: print possible errors
+Modifier.GetEffectiveness(modifier: CModifier) -> number
+  Исходное значение эффективности модификатора.
