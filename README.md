@@ -1,18 +1,14 @@
-# Umbrella MCP Development Kit
-
-> **Professional development toolkit for Umbrella Dota 2 scripting with AI-powered assistance**
-
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/Tambov68/umbrella-mcp-kit)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Umbrella%20%7C%20Dota%202-orange.svg)](https://umbrella.dev)
-[![Language](https://img.shields.io/badge/language-Lua%205.4-purple.svg)](https://www.lua.org)
-[![MCP](https://img.shields.io/badge/MCP-enabled-brightgreen.svg)](https://modelcontextprotocol.io)
-[![API Docs](https://img.shields.io/badge/API%20docs-72%20modules-blue.svg)](docs/API)
-[![Examples](https://img.shields.io/badge/examples-3%20scripts-yellow.svg)](docs/examples)
-
-**Complete development kit for Umbrella Lua scripting with 72 API modules, 5 comprehensive guides, 3 working examples, and MCP server integration for AI-powered development with Claude Code.**
-
----
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Tambov68/Tambov68/main/meepo-king.png" width="100%" alt="Meepo · kingpornhub">
+  <h1>Umbrella MCP Kit</h1>
+  <p>Lua API reference, development guides and MCP tools for Umbrella.</p>
+  <p>
+    <img alt="Dota 2 Umbrella" src="https://img.shields.io/badge/Dota%202-Umbrella-52D7FF?style=flat-square&amp;labelColor=111B2B">
+    <img alt="Lua 5.4" src="https://img.shields.io/badge/Lua-5.4-FF9D20?style=flat-square&amp;labelColor=111B2B">
+    <img alt="API 72 modules" src="https://img.shields.io/badge/API-72%20modules-F68AAB?style=flat-square&amp;labelColor=111B2B">
+  </p>
+  <p><a href="https://github.com/Tambov68">kingpornhub</a> &nbsp;·&nbsp; <a href="docs/API">API</a> &nbsp;·&nbsp; <a href="docs/examples">Examples</a> &nbsp;·&nbsp; <a href="LICENSE">License</a></p>
+</div>
 
 ## 🚀 Features
 
