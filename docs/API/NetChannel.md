@@ -1,17 +1,42 @@
 # NetChannel
+
 Table to work with game's net channel.
 
-NetChannel.GetLatency([flow: Enum.Flow = Enum.Flow.FLOW_OUTGOING]) -> number
-  Returns the latency/ping of the net channel in seconds.
-  flow: flow to get latency of
-NetChannel.GetAvgLatency([flow: Enum.Flow = Enum.Flow.FLOW_OUTGOING]) -> number
-  Returns the average latency/ping of the net channel in seconds.
-  flow: flow to get average latency of
-NetChannel.SendNetMessage(name: string, json: string) -> boolean
-  ! You can repeat the same message from OnSendNetMessage if you want to know the format of the message.
-  Sends a protobuff message to the game server. List of messages,
-  name: name of the net message
-  json: json of the net message
+## GetLatency
+
+`NetChannel.GetLatency([flow]):` **`number`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **flow ****`[?]`** | [**`Enum.Flow`**](Enums.md#enum.flow) | flow to get latency of `(default: Enum.Flow.FLOW_OUTGOING)` |
+
+Returns the latency/ping of the net channel in seconds.
+
+## GetAvgLatency
+
+`NetChannel.GetAvgLatency([flow]):` **`number`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **flow ****`[?]`** | [**`Enum.Flow`**](Enums.md#enum.flow) | flow to get average latency of `(default: Enum.Flow.FLOW_OUTGOING)` |
+
+Returns the average latency/ping of the net channel in seconds.
+
+## SendNetMessage
+
+You can repeat the same message from OnSendNetMessage if you want to know the format of the message.
+
+`NetChannel.SendNetMessage(name, json):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **name** | **`string`** | name of the net message |
+| **json** | **`string`** | json of the net message |
+
+Sends a protobuff message to the game server. [List of messages](https://github.com/SteamDatabase/GameTracking-Dota2/blob/master/Protobufs),
+
+#### Example
+
 ```lua
 -- send_netmsg.lua
 -- import json encoder
@@ -28,4 +53,5 @@ NetChannel.SendNetMessage("CDOTAClientMsg_RollDice", JSON:encode({
     roll_min = 11,
     roll_max = 222
 }));
+
 ```

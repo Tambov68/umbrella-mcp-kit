@@ -1,68 +1,241 @@
 # UIPanel
+
 UIPanel metatable
 
-UIPanel:__tostring()
-UIPanel:__eq(other: UIPanel) -> boolean
-  ! Overload for operator ==.
-UIPanel:FindChild(id: string) -> UIPanel|nil
-  Finds child by ID.
-  id: id of the child.
-UIPanel:IsVisible() -> boolean
-  Returns visible state.
-UIPanel:SetVisible(newState: boolean)
-  Sets visible state.
-UIPanel:GetClassList() -> string[]
-  Returns class name list.
-UIPanel:FindChildInLayoutFile(id: string) -> UIPanel|nil
-  ???.
-UIPanel:FindPanelInLayoutFile(id: string) -> UIPanel|nil
-  ???.
-UIPanel:FindChildTraverse(id: string) -> UIPanel|nil
-  Recursive find child by id.
-UIPanel:FindChildWithClass(className: string) -> UIPanel|nil
-  Finds first child with provided class name.
-UIPanel:GetChildCount() -> integer
-  Returns child by count.
-UIPanel:GetChild(index: number) -> UIPanel|nil
-  Returns child by index.
-UIPanel:GetChildByPath(path: string[], [bLogError: boolean = false]) -> UIPanel|nil
-  Returns child by path using FindChild.
-  bLogError: Log error if panel not found.
-UIPanel:GetChildIndex() -> integer
-  Returns index in parent children list. Starts from 0.
-UIPanel:GetFirstChild() -> UIPanel|nil
-  Returns first child.
-UIPanel:GetLastChild() -> UIPanel|nil
-  Returns last child.
-UIPanel:HasID() -> boolean
-  Returns true if the panel has an id.
-UIPanel:GetID() -> string
-  Returns id of panel.
-UIPanel:SetID(id: string)
-  Sets the panel's id.
-UIPanel:GetLayoutHeight() -> integer
-  Returns the panel height.
-UIPanel:GetLayoutWidth() -> integer
-  Returns the panel width.
-UIPanel:GetParent() -> UIPanel|nil
-  Returns the panel's parent.
-UIPanel:GetRootParent() -> UIPanel|nil
-  Returns the panel's root parent. ???
-UIPanel:GetXOffset() -> integer
-  Returns the panel's relative X offset.
-UIPanel:GetYOffset() -> integer
-  Returns the panel's relative Y offset.
-UIPanel:GetBounds([useJsFunc: boolean|nil = false]) -> {x:number, y:number, w:number, h:number}
-  Returns the panel's bounds. Iterate over the parent hierarchy to get the absolute bounds.
-  useJsFunc: Use js GetPositionWithinWindow function to get position.
-UIPanel:GetImageSrc() -> string
-  Return the panel source image.
-UIPanel:GetPanelType() -> string
-  Returns the panel's type.
-UIPanel:BSetProperty(key: string, value: string) -> boolean
-  Sets the panel property.
-UIPanel:SetStyle(cssString: string) -> boolean
-  Sets the panel style.
+## \_\_tostring
+
+`:__tostring():` **`nil`**
+
+## \_\_eq
+
+Overload for operator ==.
+
+`:__eq(other):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **other** | [**`UIPanel`**](UIPanel.md) |  |
+
+## FindChild
+
+`:FindChild(id):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | **`string`** | id of the child. |
+
+Finds child by ID.
+
+## IsVisible
+
+`:IsVisible():` **`boolean`**
+
+Returns visible state.
+
+## SetVisible
+
+`:SetVisible(newState):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **newState** | **`boolean`** |  |
+
+Sets visible state.
+
+## GetClassList
+
+`:GetClassList():` **`string[]`**
+
+Returns class name list.
+
+## FindChildInLayoutFile
+
+`:FindChildInLayoutFile(id):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | **`string`** |  |
+
+???.
+
+## FindPanelInLayoutFile
+
+`:FindPanelInLayoutFile(id):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | **`string`** |  |
+
+???.
+
+## FindChildTraverse
+
+`:FindChildTraverse(id):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | **`string`** |  |
+
+Recursive find child by id.
+
+## FindChildWithClass
+
+`:FindChildWithClass(className):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **className** | **`string`** |  |
+
+Finds first child with provided class name.
+
+## GetChildCount
+
+`:GetChildCount():` **`integer`**
+
+Returns child by count.
+
+## GetChild
+
+`:GetChild(index):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **index** | **`number`** |  |
+
+Returns child by index.
+
+## GetChildByPath
+
+`:GetChildByPath(path, [bLogError]):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **path** | **`string[]`** |  |
+| **bLogError ****`[?]`** | **`boolean`** | Log error if panel not found. `(default: false)` |
+
+Returns child by path using FindChild.
+
+## GetChildIndex
+
+`:GetChildIndex():` **`integer`**
+
+Returns index in parent children list. Starts from 0.
+
+## GetFirstChild
+
+`:GetFirstChild():` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+Returns first child.
+
+## GetLastChild
+
+`:GetLastChild():` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+Returns last child.
+
+## HasID
+
+`:HasID():` **`boolean`**
+
+Returns `true` if the panel has an id.
+
+## GetID
+
+`:GetID():` **`string`**
+
+Returns id of panel.
+
+## SetID
+
+`:SetID(id):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | **`string`** |  |
+
+Sets the panel's id.
+
+## GetLayoutHeight
+
+`:GetLayoutHeight():` **`integer`**
+
+Returns the panel height.
+
+## GetLayoutWidth
+
+`:GetLayoutWidth():` **`integer`**
+
+Returns the panel width.
+
+## GetParent
+
+`:GetParent():` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+Returns the panel's parent.
+
+## GetRootParent
+
+`:GetRootParent():` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+Returns the panel's root parent. ???
+
+## GetXOffset
+
+`:GetXOffset():` **`integer`**
+
+Returns the panel's relative X offset.
+
+## GetYOffset
+
+`:GetYOffset():` **`integer`**
+
+Returns the panel's relative Y offset.
+
+## GetBounds
+
+`:GetBounds([useJsFunc]):` **`{x:number, y:number, w:number, h:number}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **useJsFunc ****`[?]`** | **`boolean`** \ | **`nil`** | Use js GetPositionWithinWindow function to get position. `(default: false)` |
+
+Returns the panel's bounds. Iterate over the parent hierarchy to get the absolute bounds.
+
+## GetImageSrc
+
+`:GetImageSrc():` **`string`**
+
+Return the panel source image.
+
+## GetPanelType
+
+`:GetPanelType():` **`string`**
+
+Returns the panel's type.
+
+## BSetProperty
+
+`:BSetProperty(key, value):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **key** | **`string`** |  |
+| **value** | **`string`** |  |
+
+Sets the panel property.
+
+## SetStyle
+
+`:SetStyle(cssString):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **cssString** | **`string`** |  |
+
+Sets the panel style.
+
+#### Example
+
 ```lua
 -- set_style.lua
 local css_like_table = {
@@ -88,7 +261,6 @@ local css_like_table = {
     ["border-brush"] = "gradient( linear, 0% 0%, 0% 100%, from( #96c5ff96 ), to( #12142d2d ) )",
 }
 
-
 local function css_to_string(tbl)
     local str = ""
     for k, v in pairs(tbl) do
@@ -101,38 +273,117 @@ local health_label = Panorama.GetPanelByName("HealthLabel");
 if (health_label) then
     health_label:SetStyle(css_to_string(css_like_table))
 end
+
 ```
-UIPanel:SetAttribute(key: string, value: string)
-  Sets the panel's attribute.
-UIPanel:GetAttribute(key: string, default: string) -> string|nil
-  Returns the panel's attribute.
-UIPanel:GetPositionWithinWindow() -> Vec2
-  Returns the panel's window position. Not sure about optimization.
-UIPanel:GetText() -> string
-  ! This method is only available for Label panels.
-  Returns the label panel's text.
-UIPanel:SetText(text: string)
-  ! This method is only available for Label panels.
-  Sets the label panel's text.
-UIPanel:GetTextType() -> integer
-  ! This method is only available for Label panels.
-  Gets the label panel's text type. (2 = plain, 3 = html)
-UIPanel:SetTextType(new: integer)
-  ! This method is only available for Label panels.
-  Sets the label panel's text type. (2 = plain, 3 = html). Should always set text type before setting the text
-  new: value
+
+## SetAttribute
+
+`:SetAttribute(key, value):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **key** | **`string`** |  |
+| **value** | **`string`** |  |
+
+Sets the panel's attribute.
+
+## GetAttribute
+
+`:GetAttribute(key, default):` **`string`** | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **key** | **`string`** |  |
+| **default** | **`string`** |  |
+
+Returns the panel's attribute.
+
+## GetPositionWithinWindow
+
+`:GetPositionWithinWindow():` [**`Vec2`**](Vec2.md)
+
+Returns the panel's window position. Not sure about optimization.
+
+## GetText
+
+This method is only available for Label panels.
+
+`:GetText():` **`string`**
+
+Returns the label panel's text.
+
+## SetText
+
+This method is only available for Label panels.
+
+`:SetText(text):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **text** | **`string`** |  |
+
+Sets the label panel's text.
+
+## GetTextType
+
+This method is only available for Label panels.
+
+`:GetTextType():` **`integer`**
+
+Gets the label panel's text type. (2 = plain, 3 = html)
+
+## SetTextType
+
+This method is only available for Label panels.
+
+`:SetTextType(new):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **new** | **`integer`** | value |
+
+Sets the label panel's text type. (2 = plain, 3 = html). Should always set text type before setting the text
+
+#### Example
+
 ```lua
+
 label_panel:SetTextType(3)
 label_panel:SetText("<font color='#8BFFD8'>Vitória</font>")
 ```
-UIPanel:IsValid() -> boolean
-  Checks if the panel is valid
-UIPanel:HasClass(className: string) -> boolean
-  Checks if the panel has a class.
-  className: Class name.
-UIPanel:AddClasses(classNames: string)
-  Adds a class to the panel.
-  classNames: Could be a space separated list of classes.
-UIPanel:RemoveClasses(classNames: string)
-  Removes a class to the panel.
-  classNames: Could be a space separated list of classes.
+
+## IsValid
+
+`:IsValid():` **`boolean`**
+
+Checks if the panel is valid
+
+## HasClass
+
+`:HasClass(className):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **className** | **`string`** | Class name. |
+
+Checks if the panel has a class.
+
+## AddClasses
+
+`:AddClasses(classNames):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **classNames** | **`string`** | Could be a space separated list of classes. |
+
+Adds a class to the panel.
+
+## RemoveClasses
+
+`:RemoveClasses(classNames):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **classNames** | **`string`** | Could be a space separated list of classes. |
+
+Removes a class to the panel.

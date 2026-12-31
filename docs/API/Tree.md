@@ -1,5 +1,13 @@
 # Tree
-Table to work with CTree.CTree extends CEntity
 
-Tree.IsActive(tree: CTree) -> boolean
-  Returns if the tree is not cut.
+Table to work with `CTree`.**`CTree`** extends **`CEntity`**
+
+## IsActive
+
+`Tree.IsActive(tree):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **tree** | [**`CTree`**](Tree.md) |  |
+
+Returns if the tree is not cut.
