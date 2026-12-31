@@ -16,8 +16,8 @@ This document provides comprehensive guidance for AI assistants (Claude, ChatGPT
 - **MCP Server** - AI integration for Claude Code (8 tools)
 
 **Documentation:**
-- **72 API modules** in `docs/API/`
-- **5 guides** in `docs/guides/`
+- **92 API reference pages** in `docs/API/`
+- **8 guides** in `docs/guides/`
 - **3 examples** in `docs/examples/`
 
 ---

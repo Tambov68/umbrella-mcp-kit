@@ -66,10 +66,10 @@ Write-Host "[3/6] Installing MCP server dependencies..." -ForegroundColor Yellow
 Push-Location $MCPServerPath
 try {
     if (Test-Path "package-lock.json") {
-        Remove-Item "package-lock.json" -Force
+        npm ci --silent
+    } else {
+        npm install --silent
     }
-
-    npm install --silent
 
     if ($LASTEXITCODE -eq 0) {
         Write-Host "  ✓ Dependencies installed successfully" -ForegroundColor Green
