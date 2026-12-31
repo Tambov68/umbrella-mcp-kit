@@ -1,39 +1,161 @@
 # Angle
-Angle metatable
-Поля: pitch: number, yaw: number, roll: number
 
-Angle:__eq(other: Angle) -> boolean
-  Compares two angles for equality.
-Angle:__add(other: Angle) -> Angle
-  Adds two angles together. Returns a new Angle.
-Angle:__sub(other: Angle) -> Angle
-  Subtracts one angle from another. Returns a new Angle.
-Angle:Set(pitch: number, yaw: number, roll: number) -> Angle
-  Sets pitch, yaw, roll. Returns self for chaining.
-Angle:CopyFrom(other: Angle) -> Angle
-  Copies values from another angle without allocating. Returns self for chaining.
-Angle:Clone() -> Angle
-  Creates a new angle with the same values as the original.
-Angle:Get() -> number, number, number
-  Returns pitch, yaw, roll as three numbers.
-Angle:IsZero([tolerance: number = 0.01]) -> boolean
-  Returns true if all components are near zero within tolerance.
-Angle([pitch: number = 0.0], [yaw: number = 0.0], [roll: number = 0.0]) -> Angle
-  Create a new Angle.
-Angle:__tostring() -> string
-Angle:GetForward() -> Vector
-  Returns the forward vector from a given Angle.
-Angle:GetVectors() -> Vector, Vector, Vector
-  Returns the forward, right and up.
-Angle:GetYaw() -> number
-  Returns the yaw. The same as Angle.yaw.
-Angle:GetRoll() -> number
-  Returns the roll. The same as Angle.roll.
-Angle:GetPitch() -> number
-  Returns the pitch. The same as Angle.pitch.
-Angle:SetYaw(value: number)
-  Sets the yaw. The same as Angle.yaw = value.
-Angle:SetRoll(value: number)
-  Sets the roll. The same as Angle.roll = value.
-Angle:SetPitch(value: number)
-  Sets the pitch. The same as Angle.pitch = value.
+Angle metatable
+
+### Fields
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **pitch** | **`number`** |  |
+| **yaw** | **`number`** |  |
+| **roll** | **`number`** |  |
+
+## \_\_eq
+
+`:__eq(other):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **other** | [**`Angle`**](Angle.md) |  |
+
+Compares two angles for equality.
+
+## \_\_add
+
+`:__add(other):` [**`Angle`**](Angle.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **other** | [**`Angle`**](Angle.md) |  |
+
+Adds two angles together. Returns a new Angle.
+
+## \_\_sub
+
+`:__sub(other):` [**`Angle`**](Angle.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **other** | [**`Angle`**](Angle.md) |  |
+
+Subtracts one angle from another. Returns a new Angle.
+
+## Set
+
+`:Set(pitch, yaw, roll):` [**`Angle`**](Angle.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **pitch** | **`number`** |  |
+| **yaw** | **`number`** |  |
+| **roll** | **`number`** |  |
+
+Sets pitch, yaw, roll. Returns self for chaining.
+
+## CopyFrom
+
+`:CopyFrom(other):` [**`Angle`**](Angle.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **other** | [**`Angle`**](Angle.md) |  |
+
+Copies values from another angle without allocating. Returns self for chaining.
+
+## Clone
+
+`:Clone():` [**`Angle`**](Angle.md)
+
+Creates a new angle with the same values as the original.
+
+## Get
+
+`:Get():` **`number`**, **`number`**, **`number`**
+
+Returns pitch, yaw, roll as three numbers.
+
+## IsZero
+
+`:IsZero([tolerance]):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **tolerance ****`[?]`** | **`number`** | `(default: 0.01)` |
+
+Returns true if all components are near zero within tolerance.
+
+## Angle
+
+`Angle([pitch], [yaw], [roll]):` [**`Angle`**](Angle.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **pitch ****`[?]`** | **`number`** | `(default: 0.0)` |
+| **yaw ****`[?]`** | **`number`** | `(default: 0.0)` |
+| **roll ****`[?]`** | **`number`** | `(default: 0.0)` |
+
+Create a new Angle.
+
+## \_\_tostring
+
+`:__tostring():` **`string`**
+
+## GetForward
+
+`:GetForward():` [**`Vector`**](Vector.md)
+
+Returns the forward vector from a given Angle.
+
+## GetVectors
+
+`:GetVectors():` [**`Vector`**](Vector.md), [**`Vector`**](Vector.md), [**`Vector`**](Vector.md)
+
+Returns the forward, right and up.
+
+## GetYaw
+
+`:GetYaw():` **`number`**
+
+Returns the yaw. The same as Angle.yaw.
+
+## GetRoll
+
+`:GetRoll():` **`number`**
+
+Returns the roll. The same as Angle.roll.
+
+## GetPitch
+
+`:GetPitch():` **`number`**
+
+Returns the pitch. The same as Angle.pitch.
+
+## SetYaw
+
+`:SetYaw(value):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **value** | **`number`** |  |
+
+Sets the yaw. The same as Angle.yaw = value.
+
+## SetRoll
+
+`:SetRoll(value):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **value** | **`number`** |  |
+
+Sets the roll. The same as Angle.roll = value.
+
+## SetPitch
+
+`:SetPitch(value):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **value** | **`number`** |  |
+
+Sets the pitch. The same as Angle.pitch = value.

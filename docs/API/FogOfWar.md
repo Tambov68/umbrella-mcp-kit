@@ -1,6 +1,13 @@
 # FogOfWar
+
 Table to work with FogOfWar API.
 
-FogOfWar.IsPointVisible(pos: Vector) -> boolean
-  Returns true if the world position is visible.
-  pos: position to check
+## IsPointVisible
+
+`FogOfWar.IsPointVisible(pos):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **pos** | [**`Vector`**](Vector.md) | position to check |
+
+Returns `true` if the world position is visible.

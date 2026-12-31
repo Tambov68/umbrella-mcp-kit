@@ -1,25 +1,57 @@
 # Panorama
+
 Table to work with Dota Panorama system.
 
-Panorama.GetPanelInfo(path: string[], [bLogError: boolean|nil = false], [useJsFunc: boolean|nil = false]) -> {x:number, y:number, w:number, h:number}
-  Get panel info. GetPanelByName for first argument then FindChild others and accumulate x and y.
-  path: Path to the panel.
-  useJsFunc: Use js GetPositionWithinWindow function to get position.
-Panorama.GetPanelByPath(path: string[], [bLogError: boolean = false]) -> UIPanel|nil
-  Get panel by path.
-  path: Path to the panel.
-  bLogError: Log error if panel not found.
-Panorama.GetPanelByName(id: string, is_type_name: boolean) -> UIPanel|nil
-  Get panel by id.
-  id: Id of the panel.
-  is_type_name: Check type name instead of names.
-Panorama.CreatePanel(type: string, id: string|nil, parent: UIPanel, classes: string|nil, styles: string|nil) -> UIPanel
-  Creates a new panorama panel
-  type: panel type to create
-  id: id of the panel
-  parent: parent panel
-  classes: space separated classes to add
-  styles: styles to set
+## GetPanelInfo
+
+`Panorama.GetPanelInfo(path, [bLogError], [useJsFunc]):` **`{x:number, y:number, w:number, h:number}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **path** | **`string[]`** | Path to the panel. |
+| **bLogError ****`[?]`** | **`boolean`** \ | **`nil`** | `(default: false)` |
+| **useJsFunc ****`[?]`** | **`boolean`** \ | **`nil`** | Use js GetPositionWithinWindow function to get position. `(default: false)` |
+
+Get panel info. GetPanelByName for first argument then FindChild others and accumulate x and y.
+
+## GetPanelByPath
+
+`Panorama.GetPanelByPath(path, [bLogError]):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **path** | **`string[]`** | Path to the panel. |
+| **bLogError ****`[?]`** | **`boolean`** | Log error if panel not found. `(default: false)` |
+
+Get panel by path.
+
+## GetPanelByName
+
+`Panorama.GetPanelByName(id, is_type_name):` [**`UIPanel`**](UIPanel.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **id** | **`string`** | Id of the panel. |
+| **is\_type\_name** | **`boolean`** | Check type name instead of names. |
+
+Get panel by id.
+
+## CreatePanel
+
+`Panorama.CreatePanel(type, id, parent, classes, styles):` [**`UIPanel`**](UIPanel.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **type** | **`string`** | panel type to create |
+| **id** | **`string`** \ | **`nil`** | id of the panel |
+| **parent** | [**`UIPanel`**](UIPanel.md) | parent panel |
+| **classes** | **`string`** \ | **`nil`** | space separated classes to add |
+| **styles** | **`string`** \ | **`nil`** | styles to set |
+
+Creates a new panorama panel
+
+#### Example
+
 ```lua
 -- create_panel.lua
 function create_category()

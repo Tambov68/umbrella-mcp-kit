@@ -1,6 +1,6 @@
 # Umbrella API Documentation
 
-> **Complete reference for Umbrella Dota 2 Lua scripting**
+> **Bundled API reference snapshot for Umbrella Dota 2 Lua scripting**
 
 This directory contains comprehensive API documentation, guides, and examples for Umbrella scripting.
 
@@ -12,126 +12,156 @@ This directory contains comprehensive API documentation, guides, and examples fo
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [NPC](API/NPC.md) | Hero and unit manipulation (20KB) | ⭐⭐⭐⭐⭐ |
-| [Entity](API/Entity.md) | Base entity operations (8KB) | ⭐⭐⭐⭐⭐ |
-| [Hero](API/Hero.md) | Hero-specific functions (2.5KB) | ⭐⭐⭐⭐ |
-| [Player](API/Player.md) | Player information (8KB) | ⭐⭐⭐⭐ |
-| [Ability](API/Ability.md) | Ability casting and info (9KB) | ⭐⭐⭐⭐⭐ |
-| [Item](API/Item.md) | Item usage and info (3KB) | ⭐⭐⭐⭐ |
-| [Modifier](API/Modifier.md) | Buff/debuff information (6KB) | ⭐⭐⭐⭐ |
+| [NPC](API/NPC.md) | Hero and unit manipulation (35.8KB) | ⭐⭐⭐⭐⭐ |
+| [Entity](API/Entity.md) | Base entity operations (12.9KB) | ⭐⭐⭐⭐⭐ |
+| [Hero](API/Hero.md) | Hero-specific functions (5.6KB) | ⭐⭐⭐⭐ |
+| [Player](API/Player.md) | Player information (11.3KB) | ⭐⭐⭐⭐ |
+| [Ability](API/Ability.md) | Ability casting and info (18.6KB) | ⭐⭐⭐⭐⭐ |
+| [Item](API/Item.md) | Item usage and info (6.7KB) | ⭐⭐⭐⭐ |
+| [Modifier](API/Modifier.md) | Buff/debuff information (10.0KB) | ⭐⭐⭐⭐ |
 
 ### Rendering Modules
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Render](API/Render.md) | Modern rendering API (19KB) | ⭐⭐⭐⭐⭐ |
-| [Renderer](API/Renderer.md) | Legacy rendering API (6KB) | ⭐⭐⭐ |
-| [Particle](API/Particle.md) | Particle effects (2KB) | ⭐⭐⭐ |
-| [MiniMap](API/MiniMap.md) | Minimap drawing (2KB) | ⭐⭐⭐ |
-| [Panorama](API/Panorama.md) | Panorama UI access (3KB) | ⭐⭐⭐⭐ |
-| [UIPanel](API/UIPanel.md) | Custom UI panels (5KB) | ⭐⭐⭐ |
+| [Render](API/Render.md) | Modern rendering API (27.6KB) | ⭐⭐⭐⭐⭐ |
+| [Renderer](API/Renderer.md) | Legacy rendering API (10.5KB) | ⭐⭐⭐ |
+| [Particle](API/Particle.md) | Particle effects (2.8KB) | ⭐⭐⭐ |
+| [MiniMap](API/MiniMap.md) | Minimap drawing (3.8KB) | ⭐⭐⭐ |
+| [Panorama](API/Panorama.md) | Panorama UI access (3.6KB) | ⭐⭐⭐⭐ |
+| [UIPanel](API/UIPanel.md) | Custom UI panels (7.9KB) | ⭐⭐⭐ |
 
 ### Menu System
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Menu](API/Menu.md) | Complete menu system (30KB) | ⭐⭐⭐⭐⭐ |
-| [Callbacks](API/Callbacks.md) | Script callbacks (15KB) | ⭐⭐⭐⭐⭐ |
-| [Guide](API/Guide.md) | Full getting started guide (23KB) | ⭐⭐⭐⭐⭐ |
+| [Menu](API/Menu.md) | Complete menu system (2.4KB) | ⭐⭐⭐⭐⭐ |
+| [Callbacks](API/Callbacks.md) | Script callbacks (21.4KB) | ⭐⭐⭐⭐⭐ |
+| [Guide](API/Guide.md) | Full getting started guide (23.2KB) | ⭐⭐⭐⭐⭐ |
+| [CFirstTab](API/CFirstTab.md) | First-level tab API (0.7KB) | ⭐⭐⭐ |
+| [CSecondTab](API/CSecondTab.md) | Second-level tab API (2.1KB) | ⭐⭐⭐ |
+| [CThirdTab](API/CThirdTab.md) | Third-level tab API (2.3KB) | ⭐⭐⭐ |
+| [CTabSection](API/CTabSection.md) | Tab section API (0.7KB) | ⭐⭐⭐ |
+| [CMenuGroup](API/CMenuGroup.md) | Menu group API (8.5KB) | ⭐⭐⭐⭐ |
+| [CMenuBind](API/CMenuBind.md) | Key-bind widget API (7.9KB) | ⭐⭐⭐⭐ |
+| [CMenuButton](API/CMenuButton.md) | Button widget API (3.8KB) | ⭐⭐⭐ |
+| [CMenuColorPicker](API/CMenuColorPicker.md) | Color-picker widget API (4.8KB) | ⭐⭐⭐ |
+| [CMenuColorPickerAttachment](API/CMenuColorPickerAttachment.md) | Color-picker attachment API (2.8KB) | ⭐⭐⭐ |
+| [CMenuComboBox](API/CMenuComboBox.md) | Combo-box widget API (5.2KB) | ⭐⭐⭐ |
+| [CMenuGearAttachment](API/CMenuGearAttachment.md) | Gear attachment API (8.3KB) | ⭐⭐⭐ |
+| [CMenuInputBox](API/CMenuInputBox.md) | Input-box widget API (4.8KB) | ⭐⭐⭐ |
+| [CMenuLabel](API/CMenuLabel.md) | Label widget API (4.1KB) | ⭐⭐⭐ |
+| [CMenuMultiComboBox](API/CMenuMultiComboBox.md) | Multi-combo-box widget API (5.7KB) | ⭐⭐⭐ |
+| [CMenuMultiSelect](API/CMenuMultiSelect.md) | Multi-select widget API (6.4KB) | ⭐⭐⭐ |
+| [CMenuSliderFloat](API/CMenuSliderFloat.md) | Floating-point slider API (5.1KB) | ⭐⭐⭐ |
+| [CMenuSliderInt](API/CMenuSliderInt.md) | Integer slider API (5.1KB) | ⭐⭐⭐ |
+| [CMenuSwitch](API/CMenuSwitch.md) | Switch widget API (4.8KB) | ⭐⭐⭐ |
 
 ### Game State
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [GameRules](API/GameRules.md) | Game state and rules (4KB) | ⭐⭐⭐⭐⭐ |
-| [Engine](API/Engine.md) | Engine functions (4KB) | ⭐⭐⭐⭐ |
-| [GlobalVars](API/GlobalVars.md) | Global game variables (1KB) | ⭐⭐⭐ |
-| [Input](API/Input.md) | Keyboard/mouse input (2KB) | ⭐⭐⭐⭐ |
-| [GridNav](API/GridNav.md) | Pathfinding and terrain (4KB) | ⭐⭐⭐⭐ |
-| [FogOfWar](API/FogOfWar.md) | Vision and fog (0.2KB) | ⭐⭐ |
+| [GameRules](API/GameRules.md) | Game state and rules (5.6KB) | ⭐⭐⭐⭐⭐ |
+| [Engine](API/Engine.md) | Engine functions (6.4KB) | ⭐⭐⭐⭐ |
+| [GlobalVars](API/GlobalVars.md) | Global game variables (1.0KB) | ⭐⭐⭐ |
+| [Input](API/Input.md) | Keyboard/mouse input (3.5KB) | ⭐⭐⭐⭐ |
+| [GridNav](API/GridNav.md) | Pathfinding and terrain (5.4KB) | ⭐⭐⭐⭐ |
+| [ConVar](API/ConVar.md) | Console variable API (2.2KB) | ⭐⭐⭐ |
+| [Event](API/Event.md) | Game event API (2.5KB) | ⭐⭐⭐ |
+| [FogOfWar](API/FogOfWar.md) | Vision and fog (0.3KB) | ⭐⭐ |
 
 ### Math & Colors
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Vector](API/Vector.md) | 3D vector math (8KB) | ⭐⭐⭐⭐⭐ |
-| [Vec2](API/Vec2.md) | 2D vector math (2KB) | ⭐⭐⭐⭐ |
-| [Angle](API/Angle.md) | Angle operations (1.5KB) | ⭐⭐⭐ |
-| [Color](API/Color.md) | Color manipulation (3KB) | ⭐⭐⭐⭐ |
-| [Vertex](API/Vertex.md) | Vertex structure (0.5KB) | ⭐⭐ |
+| [Vector](API/Vector.md) | 3D vector math (13.3KB) | ⭐⭐⭐⭐⭐ |
+| [Vec2](API/Vec2.md) | 2D vector math (3.9KB) | ⭐⭐⭐⭐ |
+| [Angle](API/Angle.md) | Angle operations (3.2KB) | ⭐⭐⭐ |
+| [Color](API/Color.md) | Color manipulation (5.3KB) | ⭐⭐⭐⭐ |
+| [Vertex](API/Vertex.md) | Vertex structure (1.2KB) | ⭐⭐ |
 
 ### Map Objects
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Camps](API/Camps.md) | Neutral camp info (0.6KB) | ⭐⭐⭐ |
-| [Towers](API/Towers.md) | Tower information (0.7KB) | ⭐⭐⭐ |
-| [Trees](API/Trees.md) | Tree manipulation (0.6KB) | ⭐⭐⭐ |
-| [Runes](API/Runes.md) | Rune information (0.4KB) | ⭐⭐⭐ |
-| [Couriers](API/Couriers.md) | Courier info (0.5KB) | ⭐⭐⭐ |
-| [PhysicalItems](API/PhysicalItems.md) | Dropped items (0.5KB) | ⭐⭐ |
-| [LinearProjectiles](API/LinearProjectiles.md) | Projectile tracking (1KB) | ⭐⭐⭐ |
+| [Camps](API/Camps.md) | Neutral camp info (1.0KB) | ⭐⭐⭐ |
+| [Camp](API/Camp.md) | Individual neutral camp API (0.5KB) | ⭐⭐⭐ |
+| [Towers](API/Towers.md) | Tower information (1.2KB) | ⭐⭐⭐ |
+| [Tower](API/Tower.md) | Individual tower API (0.3KB) | ⭐⭐⭐ |
+| [Trees](API/Trees.md) | Tree manipulation (1.0KB) | ⭐⭐⭐ |
+| [Tree](API/Tree.md) | Individual tree API (0.3KB) | ⭐⭐⭐ |
+| [TempTrees](API/TempTrees.md) | Temporary tree API (1.0KB) | ⭐⭐⭐ |
+| [Runes](API/Runes.md) | Rune information (0.7KB) | ⭐⭐⭐ |
+| [Rune](API/Rune.md) | Individual rune API (0.3KB) | ⭐⭐⭐ |
+| [Couriers](API/Couriers.md) | Courier info (0.8KB) | ⭐⭐⭐ |
+| [Courier](API/Courier.md) | Individual courier API (1.4KB) | ⭐⭐⭐ |
+| [PhysicalItems](API/PhysicalItems.md) | Dropped items (0.8KB) | ⭐⭐ |
+| [PhysicalItem](API/PhysicalItem.md) | Individual dropped item API (0.4KB) | ⭐⭐ |
+| [LinearProjectiles](API/LinearProjectiles.md) | Projectile tracking (1.1KB) | ⭐⭐⭐ |
+| [World](API/World.md) | World state API (0.4KB) | ⭐⭐⭐ |
 
 ### Utilities
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Config](API/Config.md) | Config storage (1.5KB) | ⭐⭐⭐ |
-| [Log](API/Log.md) | Logging functions (0.1KB) | ⭐⭐⭐⭐ |
-| [Logger](API/Logger.md) | Advanced logger (0.8KB) | ⭐⭐⭐ |
-| [Localizer](API/Localizer.md) | Localization (0.2KB) | ⭐⭐⭐ |
-| [GameLocalizer](API/GameLocalizer.md) | Game text localization (1KB) | ⭐⭐⭐ |
-| [Humanizer](API/Humanizer.md) | Human-like delays (1KB) | ⭐⭐⭐⭐ |
+| [Config](API/Config.md) | Config storage (2.2KB) | ⭐⭐⭐ |
+| [Log](API/Log.md) | Logging functions (0.2KB) | ⭐⭐⭐⭐ |
+| [Logger](API/Logger.md) | Advanced logger (1.4KB) | ⭐⭐⭐ |
+| [Localizer](API/Localizer.md) | Localization (0.4KB) | ⭐⭐⭐ |
+| [qLocalization](API/qLocalization.md) | qLocalizer menu localization API (5.9KB) | ⭐⭐⭐⭐ |
+| [GameLocalizer](API/GameLocalizer.md) | Game text localization (1.6KB) | ⭐⭐⭐ |
+| [Humanizer](API/Humanizer.md) | Human-like delays (1.5KB) | ⭐⭐⭐⭐ |
 | [Chronos](API/Chronos.md) | Time utilities (0.6KB) | ⭐⭐ |
-| [StringBuilder](API/StringBuilder.md) | String builder (1KB) | ⭐⭐ |
-| [table](API/table.md) | Extended table functions (3KB) | ⭐⭐⭐ |
+| [StringBuilder](API/StringBuilder.md) | String builder (1.2KB) | ⭐⭐ |
+| [table](API/table.md) | Extended table functions (5.4KB) | ⭐⭐⭐ |
 
 ### Network
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [HTTP](API/HTTP.md) | HTTP requests (1KB) | ⭐⭐⭐⭐ |
-| [Chat](API/Chat.md) | Chat output (0.8KB) | ⭐⭐⭐ |
-| [Steam](API/Steam.md) | Steam API (1KB) | ⭐⭐⭐ |
-| [NetChannel](API/NetChannel.md) | Network info (1KB) | ⭐⭐ |
-| [GameCoordinator](API/GameCoordinator.md) | GC messages (1KB) | ⭐⭐ |
-| [Protobuf](API/Protobuf.md) | Protobuf encoding (2KB) | ⭐⭐ |
+| [HTTP](API/HTTP.md) | HTTP requests (1.5KB) | ⭐⭐⭐⭐ |
+| [Chat](API/Chat.md) | Chat output (1.3KB) | ⭐⭐⭐ |
+| [Steam](API/Steam.md) | Steam API (1.8KB) | ⭐⭐⭐ |
+| [NetChannel](API/NetChannel.md) | Network info (1.7KB) | ⭐⭐ |
+| [GC](API/GC.md) | Game Coordinator API (1.2KB) | ⭐⭐ |
+| [GameCoordinator](API/GameCoordinator.md) | GC messages (0.9KB) | ⭐⭐ |
+| [Protobuf](API/Protobuf.md) | Protobuf encoding (2.9KB) | ⭐⭐ |
 
 ### Collections
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Heroes](API/Heroes.md) | Hero collection (1KB) | ⭐⭐⭐⭐ |
-| [NPCs](API/NPCs.md) | NPC collection (2KB) | ⭐⭐⭐⭐ |
-| [Entities](API/Entities.md) | Entity collection (0.2KB) | ⭐⭐⭐ |
-| [Players](API/Players.md) | Player collection (0.5KB) | ⭐⭐⭐ |
-| [Abilities](API/Abilities.md) | Ability collection (0.5KB) | ⭐⭐⭐ |
-| [Modifiers](API/Modifiers.md) | Modifier collection (0.5KB) | ⭐⭐⭐ |
-| [CustomEntities](API/CustomEntities.md) | Custom entity tracking (1KB) | ⭐⭐ |
+| [Heroes](API/Heroes.md) | Hero collection (1.5KB) | ⭐⭐⭐⭐ |
+| [NPCs](API/NPCs.md) | NPC collection (2.7KB) | ⭐⭐⭐⭐ |
+| [Entities](API/Entities.md) | Entity collection (0.4KB) | ⭐⭐⭐ |
+| [Players](API/Players.md) | Player collection (0.8KB) | ⭐⭐⭐ |
+| [Abilities](API/Abilities.md) | Ability collection (0.7KB) | ⭐⭐⭐ |
+| [Modifiers](API/Modifiers.md) | Modifier collection (0.7KB) | ⭐⭐⭐ |
+| [CustomEntities](API/CustomEntities.md) | Custom entity tracking (1.6KB) | ⭐⭐ |
 
 ### Special Items
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Bottle](API/Bottle.md) | Bottle state (0.2KB) | ⭐⭐ |
-| [PowerTreads](API/PowerTreads.md) | Power Treads state (0.2KB) | ⭐⭐ |
-| [Vambrace](API/Vambrace.md) | Vambrace state (0.2KB) | ⭐⭐ |
-| [TierToken](API/TierToken.md) | Neutral tier token (0.2KB) | ⭐⭐ |
-| [DrunkenBrawler](API/DrunkenBrawler.md) | Brewmaster passive (0.2KB) | ⭐⭐ |
+| [Bottle](API/Bottle.md) | Bottle state (0.3KB) | ⭐⭐ |
+| [PowerTreads](API/PowerTreads.md) | Power Treads state (0.4KB) | ⭐⭐ |
+| [Vambrace](API/Vambrace.md) | Vambrace state (0.3KB) | ⭐⭐ |
+| [TierToken](API/TierToken.md) | Neutral tier token (0.4KB) | ⭐⭐ |
+| [DrunkenBrawler](API/DrunkenBrawler.md) | Brewmaster passive (0.4KB) | ⭐⭐ |
 
 ### Enums
 
 | Module | Description | Size |
 |--------|-------------|------|
-| [Enums](API/Enums.md) | All enumeration values (30KB) | ⭐⭐⭐⭐⭐ |
+| [Enums](API/Enums.md) | All enumeration values (55.3KB) | ⭐⭐⭐⭐⭐ |
 
-**Total: 72 API modules**
+**Total: 92 API reference pages**
 
 ---
 
 ## 📖 Guides
 
-Comprehensive guides for Umbrella development:
+Eight guides for Umbrella development:
 
 1. **[localization.md](guides/localization.md)** (7.5KB)
    - qLocalizer integration
@@ -139,13 +169,13 @@ Comprehensive guides for Umbrella development:
    - Language management
    - Best practices
 
-2. **[menu.md](guides/menu.md)** (13KB)
+2. **[menu.md](guides/menu.md)** (13.1KB)
    - Menu structure and layout
    - Widget types and usage
    - Icons and styling
    - Two-column layout pattern
 
-3. **[style.md](guides/style.md)** (7KB)
+3. **[style.md](guides/style.md)** (6.7KB)
    - Visual design guidelines
    - Text and tooltip style
    - Rendering best practices
@@ -157,11 +187,20 @@ Comprehensive guides for Umbrella development:
    - Special values
    - Cast times and cooldowns
 
-5. **[pill.md](guides/pill.md)** (9KB)
+5. **[pill.md](guides/pill.md)** (9.1KB)
    - Creating pill UI elements
    - Layout and styling
    - Animation and effects
    - Examples
+
+6. **[qlocalization-reference.md](guides/qlocalization-reference.md)**
+   - qLocalizer API and usage details
+
+7. **[qmcp-integration.md](guides/qmcp-integration.md)**
+   - qMCP runtime bridge setup and workflow
+
+8. **[windguild.md](guides/windguild.md)**
+   - Windguild annotations and optional client scan
 
 ---
 
@@ -296,9 +335,9 @@ Grep pattern:"GetHealth" path:docs/API
 
 ## 📊 Statistics
 
-- **Total API Modules**: 72
-- **Total Lines of Documentation**: ~10,000
-- **Guides**: 5 (40KB)
+- **Total API Reference Pages**: 92
+- **Total Lines of Markdown Documentation**: ~18,300
+- **Guides**: 8
 - **Examples**: 3 (700+ lines)
 - **Functions Documented**: 500+
 - **Enums Documented**: 100+

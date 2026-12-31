@@ -1,101 +1,252 @@
 # Player
-Table to work with CPlayer. CPlayer extends CEntity
 
-Player.PrepareUnitOrders(player: CPlayer, type: Enum.UnitOrder, target: CEntity|nil, pos: Vector, ability: CAbility|nil, issuer: Enum.PlayerOrderIssuer, issuer_npc: CNPC|CNPC[], [queue: boolean = false], [show_effects: boolean = false], [callback: boolean = false], [execute_fast: boolean = false], [identifier: string = nil], [force_minimap: boolean = true])
-  Provides ability to execute such game actions as moving, attacking, or casting spells etc.
-  player: The player issuing the order.
-  type: The type of order to be issued.
-  target: The target entity, if applicable.
-  pos: The positional coordinates for the order.
-  ability: The ability for order.
-  issuer: The issuer capture mode.
-  issuer_npc: The specific NPC or group of NPC that will issue the order.
-  queue: If true, the order will be added to the Dota cast queue.
-  show_effects: If true, visual effects will indicate the position of the order.
-  callback: If true, the order will be pushed to the OnPrepareUnitOrders callback.
-  execute_fast: If true, the order will bypass internal safety delays for immediate execution.
-  identifier: The identifier which will be passed to OnPrepareUnitOrders callback.
-  force_minimap: If true, the order will be forced by the minimap if possible.
-Player.HoldPosition(player: CPlayer, issuer_npc: CNPC, [queue: boolean = false], [push: boolean = false], [execute_fast: boolean = false], [identifier: string = nil])
-  Sends the hold position action.
-  player: The player issuing the order.
-  issuer_npc: The specific NPC that will issue the order.
-  queue: If true, the order will be added to the Dota cast queue.
-  push: If true, the order will be pushed to the OnPrepareUnitOrders callback.
-  execute_fast: If true, the order will bypass internal safety delays for immediate execution.
-  identifier: The identifier which will be passed to OnPrepareUnitOrders callback.
-Player.AttackTarget(player: CPlayer, issuer_npc: CNPC, target: CNPC, [queue: boolean = false], [push: boolean = false], [execute_fast: boolean = false], [identifier: string = nil], [force_minimap: boolean = true])
-  Sends the attack target position.
-  player: The player issuing the order.
-  issuer_npc: The specific NPC that will issue the order.
-  target: The target NPC.
-  queue: If true, the order will be added to the Dota cast queue.
-  push: If true, the order will be pushed to the OnPrepareUnitOrders callback.
-  execute_fast: If true, the order will bypass internal safety delays for immediate execution.
-  identifier: The identifier which will be passed to OnPrepareUnitOrders callback.
-  force_minimap: If true, the order will be forced by the minimap if possible.
-Player.GetPlayerID(player: CPlayer) -> integer
-  Returns the player ID within the current game session. If the player ID is not valid, it will return -1.
-  player: The target player.
-Player.GetPlayerSlot(player: CPlayer) -> integer
-  Returns the player slot number within the current game session.
-  player: The target player.
-Player.GetPlayerTeamSlot(player: CPlayer) -> integer
-  Returns the team slot number assigned to the player within their respective team.
-  player: The target player.
-Player.GetName(player: CPlayer) -> string, string|nil
-  Returns the player nickname and his proname
-  player: The target player.
-Player.GetProName(steamId: integer) -> string
-  Returns cached player's proname. Works only in game callbacks
-Player.GetPlayerData(player: CPlayer, [output: table = nil]) -> {valid:boolean, fullyJoined:boolean, fakeClient:boolean, connectionState:integer, steamid:integer, PlusSubscriber:boolean, MVPLastGame:boolean, PlayerName:string, ProName:string}
-  Returns the player data table.
-  player: The target player.
-  output: Optional reusable table to populate instead of creating a new one.
-Player.GetTeamData(player: CPlayer) -> {selected_hero_id:integer, kills:integer, assists:integer, deaths:integer, streak:integer, respawnTime:integer, selected_hero_variant:integer, lane_selection_flags:integer, last_buyback_time:number}
-  Returns the player team data table. Team data is only available for players on the local team.
-  player: The target player.
-Player.GetNeutralStashItems(player: CPlayer) -> {item: CItem }[]
-  Returns table with CItems available in the neutral stash.
-  player: The target player.
-Player.GetTeamPlayer(player: CPlayer, [output: table = nil]) -> {reliable_gold:integer, unreliable_gold:integer, starting_position:integer, totalearned_gold:integer, totalearned_xp:integer, shared_gold:integer, hero_kill_gold:integer, creep_kill_gold:integer, neutral_kill_gold:integer, courier_gold:integer, bounty_gold:integer, roshan_gold:integer, building_gold:integer, other_gold:integer, comeback_gold:integer, experimental_gold:integer, experimental2_gold:integer, creepdeny_gold:integer, tp_scrolls_purchased:integer, custom_stats:number, income_gold:integer, ward_kill_gold:integer, ability_gold:integer, networth:integer, deny_count:integer, lasthit_count:integer, lasthit_streak:integer, lasthit_multikill:integer, nearby_creep_death_count:integer, claimed_deny_count:integer, claimed_miss_count:integer, miss_count:integer, possible_hero_selection:integer, meta_level:integer, meta_experience:integer, meta_experience_awarded:integer, buyback_cooldown_time:number, buyback_gold_limit_time:number, buyback_cost_time:number, custom_buyback_cooldown:number, stuns:number, healing:number, tower_Kills:integer, roshan_kills:integer, camera_target:CEntity, override_selection_entity:CEntity, observer_wards_placed:integer, sentry_wards_placed:integer, creeps_stacked:integer, camps_stacked:integer, rune_pickups:integer, gold_spent_on_support:integer, hero_damage:integer, wards_purchased:integer, wards_destroyed:integer, commands_issued:integer, gold_spent_on_consumables:integer, gold_spent_on_items:integer, gold_spent_on_buybacks:integer, gold_lost_to_death:integer, is_new_player:boolean, is_guide_player:boolean, acquired_madstone:integer, current_madstone:integer, possible_hero_facet_selection:integer}
-  Returns Team Player Data table
-  player: The target player.
-  output: Optional reusable table to populate instead of creating a new one.
-Player.GetPlayerNeutralInfo(player: CPlayer) -> nil|{acquired_madstone:integer, current_madstone:integer, trinket_choices:integer[], enhancement_choices:integer[], selected_trinkets:integer[], selected_enhancements:integer[], times_crafted:integer[]}
-  Returns info about player's neutral items
-  player: The target player.
-Player.IsMuted(player: CPlayer) -> boolean
-  Returns the player mute status.
-  player: The target player.
-Player.GetSelectedUnits(player: CPlayer) -> CNPC[]
-  Returns table of selected units by player.
-  player: The target player.
-Player.AddSelectedUnit(player: CPlayer, NPC: CNPC)
-  Adds unit to player selection.
-  player: The target player.
-  NPC: To select.
-Player.ClearSelectedUnits(player: CPlayer)
-  Clears player selection.
-  player: The target player.
-Player.GetQuickBuyInfo(player: CPlayer) -> {m_quickBuyItems:integer[], m_quickBuyIsPurchasable:boolean[]}
-  Returns table with m_quickBuyItems(item ids) and m_quickBuyIsPurchasable(table of booleans).
-  player: The target player.
-Player.GetCourierControllerInfo(player: CPlayer) -> {state:integer, shop:integer}
-  Returns table with m_CourierController structure
-  player: The target player.
-Player.GetTotalGold(player: CPlayer) -> integer
-  Returns total gold of player.
-  player: The target player.
-Player.GetAssignedHero(player: CPlayer) -> CHero|nil
-  Returns player's assigned hero.
-  player: The target player.
-Player.GetActiveAbility(player: CPlayer) -> CAbility|nil
-  Returns player's active ability.
-  player: The target player.
-Player.GetQueryUnit(player: CPlayer) -> CNPC|nil
-  Юнит, сведения о котором просматривает игрок.
-Player.SetQueryUnit(unit: CNPC) -> boolean
-  Меняет юнита в HUD локального игрока, сохраняя выделение.
-Player.GetClickBehaviors() -> Enum.CLICK_BEHAVIORS
-  Текущий режим клика. Без локального игрока возвращает DOTA_CLICK_BEHAVIOR_NONE.
+Table to work with `CPlayer`. **`CPlayer`** extends **`CEntity`**
+
+## PrepareUnitOrders
+
+`Player.PrepareUnitOrders(player, type, target, pos, ability, issuer, issuer_npc, [queue], [show_effects], [callback], [execute_fast], [identifier], [force_minimap]):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The player issuing the order. |
+| **type** | [**`Enum.UnitOrder`**](Enums.md#enum.unitorder) | The type of order to be issued. |
+| **target** | [**`CEntity`**](Entity.md) \ | **`nil`** | The target entity, if applicable. |
+| **pos** | [**`Vector`**](Vector.md) | The positional coordinates for the order. |
+| **ability** | [**`CAbility`**](Ability.md) \ | **`nil`** | The ability for order. |
+| **issuer** | [**`Enum.PlayerOrderIssuer`**](Enums.md#enum.playerorderissuer) | The issuer capture mode. |
+| **issuer\_npc** | [**`CNPC`**](NPC.md) \ | [**`CNPC[]`**](NPC.md) | The specific NPC or group of NPC that will issue the order. |
+| **queue ****`[?]`** | **`boolean`** | If true, the order will be added to the Dota cast queue. `(default: false)` |
+| **show\_effects ****`[?]`** | **`boolean`** | If true, visual effects will indicate the position of the order. `(default: false)` |
+| **callback ****`[?]`** | **`boolean`** | If true, the order will be pushed to the `OnPrepareUnitOrders` callback. `(default: false)` |
+| **execute\_fast ****`[?]`** | **`boolean`** | If true, the order will bypass internal safety delays for immediate execution. `(default: false)` |
+| **identifier ****`[?]`** | **`string`** | The identifier which will be passed to `OnPrepareUnitOrders` callback. `(default: nil)` |
+| **force\_minimap ****`[?]`** | **`boolean`** | If true, the order will be forced by the minimap if possible. `(default: true)` |
+
+Provides ability to execute such game actions as moving, attacking, or casting spells etc.
+
+## HoldPosition
+
+`Player.HoldPosition(player, issuer_npc, [queue], [push], [execute_fast], [identifier]):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The player issuing the order. |
+| **issuer\_npc** | [**`CNPC`**](NPC.md) | The specific NPC that will issue the order. |
+| **queue ****`[?]`** | **`boolean`** | If true, the order will be added to the Dota cast queue. `(default: false)` |
+| **push ****`[?]`** | **`boolean`** | If true, the order will be pushed to the OnPrepareUnitOrders callback. `(default: false)` |
+| **execute\_fast ****`[?]`** | **`boolean`** | If true, the order will bypass internal safety delays for immediate execution. `(default: false)` |
+| **identifier ****`[?]`** | **`string`** | The identifier which will be passed to `OnPrepareUnitOrders` callback. `(default: nil)` |
+
+Sends the hold position action.
+
+## AttackTarget
+
+`Player.AttackTarget(player, issuer_npc, target, [queue], [push], [execute_fast], [identifier], [force_minimap]):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The player issuing the order. |
+| **issuer\_npc** | [**`CNPC`**](NPC.md) | The specific NPC that will issue the order. |
+| **target** | [**`CNPC`**](NPC.md) | The target NPC. |
+| **queue ****`[?]`** | **`boolean`** | If true, the order will be added to the Dota cast queue. `(default: false)` |
+| **push ****`[?]`** | **`boolean`** | If true, the order will be pushed to the OnPrepareUnitOrders callback. `(default: false)` |
+| **execute\_fast ****`[?]`** | **`boolean`** | If true, the order will bypass internal safety delays for immediate execution. `(default: false)` |
+| **identifier ****`[?]`** | **`string`** | The identifier which will be passed to `OnPrepareUnitOrders` callback. `(default: nil)` |
+| **force\_minimap ****`[?]`** | **`boolean`** | If true, the order will be forced by the minimap if possible. `(default: true)` |
+
+Sends the attack target position.
+
+## GetPlayerID
+
+`Player.GetPlayerID(player):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns the player ID within the current game session.\
+If the player ID is not valid, it will return -1.
+
+## GetPlayerSlot
+
+`Player.GetPlayerSlot(player):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns the player slot number within the current game session.
+
+## GetPlayerTeamSlot
+
+`Player.GetPlayerTeamSlot(player):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns the team slot number assigned to the player within their respective team.
+
+## GetName
+
+`Player.GetName(player):` **`string`**, **`string`** | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns the player nickname and his proname
+
+## GetProName
+
+`Player.GetProName(steamId):` **`string`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **steamId** | **`integer`** |  |
+
+Returns cached player's proname. Works only in game callbacks
+
+## GetPlayerData
+
+`Player.GetPlayerData(player, [output]):` **`{valid:boolean, fullyJoined:boolean, fakeClient:boolean, connectionState:integer, steamid:integer, PlusSubscriber:boolean, MVPLastGame:boolean, PlayerName:string, ProName:string}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+| **output ****`[?]`** | **`table`** | Optional reusable table to populate instead of creating a new one. `(default: nil)` |
+
+Returns the player data table.
+
+## GetTeamData
+
+`Player.GetTeamData(player):` **`{selected_hero_id:integer, kills:integer, assists:integer, deaths:integer, streak:integer, respawnTime:integer, selected_hero_variant:integer, lane_selection_flags:integer, last_buyback_time:number}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns the player team data table.\
+Team data is only available for players on the local team.
+
+## GetNeutralStashItems
+
+`Player.GetNeutralStashItems(player):` **`{item: CItem }[]`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns table with `CItem`s available in the neutral stash.
+
+## GetTeamPlayer
+
+`Player.GetTeamPlayer(player, [output]):` **`{reliable_gold:integer, unreliable_gold:integer, starting_position:integer, totalearned_gold:integer, totalearned_xp:integer, shared_gold:integer, hero_kill_gold:integer, creep_kill_gold:integer, neutral_kill_gold:integer, courier_gold:integer, bounty_gold:integer, roshan_gold:integer, building_gold:integer, other_gold:integer, comeback_gold:integer, experimental_gold:integer, experimental2_gold:integer, creepdeny_gold:integer, tp_scrolls_purchased:integer, custom_stats:number, income_gold:integer, ward_kill_gold:integer, ability_gold:integer, networth:integer, deny_count:integer, lasthit_count:integer, lasthit_streak:integer, lasthit_multikill:integer, nearby_creep_death_count:integer, claimed_deny_count:integer, claimed_miss_count:integer, miss_count:integer, possible_hero_selection:integer, meta_level:integer, meta_experience:integer, meta_experience_awarded:integer, buyback_cooldown_time:number, buyback_gold_limit_time:number, buyback_cost_time:number, custom_buyback_cooldown:number, stuns:number, healing:number, tower_Kills:integer, roshan_kills:integer, camera_target:CEntity, override_selection_entity:CEntity, observer_wards_placed:integer, sentry_wards_placed:integer, creeps_stacked:integer, camps_stacked:integer, rune_pickups:integer, gold_spent_on_support:integer, hero_damage:integer, wards_purchased:integer, wards_destroyed:integer, commands_issued:integer, gold_spent_on_consumables:integer, gold_spent_on_items:integer, gold_spent_on_buybacks:integer, gold_lost_to_death:integer, is_new_player:boolean, is_guide_player:boolean, acquired_madstone:integer, current_madstone:integer, possible_hero_facet_selection:integer}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+| **output ****`[?]`** | **`table`** | Optional reusable table to populate instead of creating a new one. `(default: nil)` |
+
+Returns **Team Player Data** table
+
+## GetPlayerNeutralInfo
+
+`Player.GetPlayerNeutralInfo(player):` **`nil`** | **`{acquired_madstone:integer, current_madstone:integer, trinket_choices:integer[], enhancement_choices:integer[], selected_trinkets:integer[], selected_enhancements:integer[], times_crafted:integer[]}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns info about player's neutral items
+
+## IsMuted
+
+`Player.IsMuted(player):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns the player mute status.
+
+## GetSelectedUnits
+
+`Player.GetSelectedUnits(player):` [**`CNPC[]`**](NPC.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns table of selected units by player.
+
+## AddSelectedUnit
+
+`Player.AddSelectedUnit(player, NPC):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+| **NPC** | [**`CNPC`**](NPC.md) | To select. |
+
+Adds unit to player selection.
+
+## ClearSelectedUnits
+
+`Player.ClearSelectedUnits(player):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Clears player selection.
+
+## GetQuickBuyInfo
+
+`Player.GetQuickBuyInfo(player):` **`{m_quickBuyItems:integer[], m_quickBuyIsPurchasable:boolean[]}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns table with m\_quickBuyItems(item ids) and m\_quickBuyIsPurchasable(table of booleans).
+
+## GetCourierControllerInfo
+
+`Player.GetCourierControllerInfo(player):` **`{state:integer, shop:integer}`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns table with m\_CourierController structure
+
+## GetTotalGold
+
+`Player.GetTotalGold(player):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns total gold of player.
+
+## GetAssignedHero
+
+`Player.GetAssignedHero(player):` [**`CHero`**](Hero.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns player's assigned hero.
+
+## GetActiveAbility
+
+`Player.GetActiveAbility(player):` [**`CAbility`**](Ability.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **player** | [**`CPlayer`**](Player.md) | The target player. |
+
+Returns player's active ability.

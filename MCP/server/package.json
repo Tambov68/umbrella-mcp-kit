@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('dist/index.js', '755')\"",
     "prepare": "npm run build",
-    "test": "npm run build && node --test test/reference.test.mjs",
+    "test": "npm run build && node --test",
     "watch": "tsc --watch"
   },
   "keywords": [

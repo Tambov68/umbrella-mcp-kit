@@ -1,13 +1,58 @@
 # Vertex
-Vertex metatable
-Поля: pos: Vec2 (screen pos), uv: Vec2 (texture uv)
 
-Vertex(pos: Vec2, uv: Vec2) -> Vertex
-  Create a new Vertex.
-Vertex(posx: number, posy: number, uvx: number, uvy: number) -> Vertex
-  Create a new Vertex(0,0).
-Vertex:__tostring() -> string
-Vertex:__add(other: Vertex|number) -> Vertex
-  ! Overload for operator +
-Vertex:__sub(other: Vertex|number) -> Vertex
-  ! Overload for operator -
+Vertex metatable
+
+### Fields
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **pos** | [**`Vec2`**](Vec2.md) | screen pos |
+| **uv** | [**`Vec2`**](Vec2.md) | texture uv |
+
+## Vertex
+
+`Vertex(pos, uv):` [**`Vertex`**](Vertex.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **pos** | [**`Vec2`**](Vec2.md) |  |
+| **uv** | [**`Vec2`**](Vec2.md) |  |
+
+Create a new Vertex.
+
+## Vertex
+
+`Vertex(posx, posy, uvx, uvy):` [**`Vertex`**](Vertex.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **posx** | **`number`** |  |
+| **posy** | **`number`** |  |
+| **uvx** | **`number`** |  |
+| **uvy** | **`number`** |  |
+
+Create a new Vertex(0,0).
+
+## \_\_tostring
+
+`:__tostring():` **`string`**
+
+## \_\_add
+
+Overload for operator +
+
+`:__add(other):` [**`Vertex`**](Vertex.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **other** | [**`Vertex`**](Vertex.md) \ | **`number`** |  |
+
+## \_\_sub
+
+Overload for operator -
+
+`:\_\_sub(other):` \[**`Vertex`**]\(Vertex.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **other** | [**`Vertex`**](Vertex.md) \ | **`number`** |  |

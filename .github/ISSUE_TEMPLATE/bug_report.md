@@ -29,7 +29,7 @@ What actually happened.
 - **OS:** [e.g., Windows 11]
 - **Node.js Version:** [e.g., v20.11.0]
 - **Umbrella Version:** [e.g., v2.5.0]
-- **Kit Version:** [e.g., v1.0.0]
+- **Kit Version:** [e.g., v1.1.0]
 
 ## 📝 Error Messages
 

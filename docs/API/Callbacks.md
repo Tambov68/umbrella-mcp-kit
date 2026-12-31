@@ -1,226 +1,448 @@
 # Callbacks
-Callbacks for lua Scripts should return a table with the following functions. If the table contains one of the functions below, it will be registered as a callback and will be called at the appropriate time. Это ключи таблицы, которую возвращает скрипт: `function script.OnUpdate() end ... return script`. Если колбэк вернул false, событие (приказ, клавиша и т.п.) блокируется там, где это поддерживается.
 
-OnScriptsLoaded()
-  Called after all scripts are loaded.
-OnDraw()
-  Called when the game is drawing. Works only in the game. Recommended to use for drawing only.
-OnFrame()
-  The same as OnDraw, but called in the menu too.
-OnUpdate()
-  Called every game update. Works only in the game. Recommended to use for logic.
-OnPreHumanizer()
-  TODO
-OnUpdateEx()
-  Called every game update. Same as OnUpdate but as well called in the menu. Recommended to use for logic.
-OnEntityCreate(entity: CEntity)
-  Called when a new entity is created.
-  entity: The entity that was created.
-OnNpcSpawned(npc: CNpc)
-  Called when a npc is spawned. Unlike OnAddEntity, the entity is fully initialized here.
-  npc: The npc that was created.
-OnEntityDestroy(entity: CEntity)
-  Called when an entity is destroyed.
-  entity: The entity that was destroyed.
-OnModifierCreate(entity: CNPC, modifier: CModifier)
-  Called when a modifier is created.
-  entity: The entity that has the modifier.
-  modifier: The modifier that was created.
-OnModifierDestroy(entity: CNPC, modifier: CModifier)
-  Called when a modifier is destroyed.
-  entity: The entity that has the modifier.
-  modifier: The modifier that was destroyed.
-OnModifierUpdate(entity: CNPC, modifier: CModifier)
-  Called when a modifier is updated/refreshed.
-  entity: The entity that has the modifier.
-  modifier: The modifier that was updated.
-OnEntityHurt(data: {source:CEntity|nil, target:CEntity|nil, ability:CAbility|nil, damage:number})
-  ! This callback is called only in unsafe mode.
-  Called when an entity is hurt.
-  data: The data about the event.
-OnEntityKilled(data: {source:CEntity|nil, target:CEntity|nil, ability:CAbility|nil})
-  ! This callback is called only in unsafe mode.
-  Called when an entity is killed.
-  data: The data about the event.
-OnFireEventClient(data: {name:string, event:Event})
-  ! This callback is called only in unsafe mode.
-  Called when a game event is fired.
-  data: The data about the event.
-OnUnitAnimation(data: {unit: CNPC, sequenceVariant: number, playbackRate: number, castpoint: number, type: integer, activity: integer, sequence: integer, sequenceName: string, lag_compensation_time: number})
-  Called when a unit animation is played.
-  data: The data about the event.
-  unit: The unit that played the animation.
-  sequenceVariant: The sequence variant.
-  playbackRate: The playback rate.
-  castpoint: The castpoint.
-  type: The type.
-  activity: The activity.
-  sequence: The sequence.
-  sequenceName: The sequence name.
-  lag_compensation_time: The lag compensation time.
-OnUnitAnimationEnd(data: {unit: CNPC, snap: boolean})
-  Called when a unit animation ends.
-  data: The data about the event.
-  unit: The unit that played the animation.
-  snap: The snap.
-OnProjectile(data: {source: CNPC, target: CNPC, ability: CAbility, moveSpeed: integer, sourceAttachment: integer, particleSystemHandle: integer, dodgeable: boolean, isAttack: boolean, expireTime: number, maxImpactTime: number, launch_tick: integer, colorGemColor: integer, fullName: string, name: string, handle: integer, target_loc: Vector, original_move_speed: integer})
-  Called when new projectile is created.
-  data: The data about the event.
-  source: The source entity.
-  target: The target entity.
-  ability: The ability linked to the projectile.
-  moveSpeed: The move speed.
-  sourceAttachment: The source attachment.
-  particleSystemHandle: The particle system handle.
-  dodgeable: The dodgeable.
-  isAttack: The is attack.
-  expireTime: The expire time.
-  maxImpactTime: The max impact time.
-  launch_tick: The tick the pojectile was launched.
-  colorGemColor: The color gem color.
-  fullName: The full name of projectile.
-  name: The short name of projectile.
-  handle: The handle of projectile.
-  target_loc: The location of the target.
-  original_move_speed: The original move speed.
-OnProjectileLoc(data: {source?: CNPC, target?: CEntity, sourceLoc: Vector, targetLoc: Vector, movespeed: integer, original_move_speed: integer, particleSystemHandle: integer, dodgeable: boolean, isAttack: boolean, expireTime: number, colorGemColor: integer, launchTick: integer, handle: integer, fullName: string, name: string})
-  Called when new projectile loc is created.
-  data: The data about the event.
-  source: The source entity.
-  target: The target entity.
-  sourceLoc: The source location.
-  targetLoc: The target location.
-  movespeed: The move speed.
-  original_move_speed: The original move speed.
-  particleSystemHandle: The particle system handle.
-  dodgeable: The dodgeable.
-  isAttack: The is attack.
-  expireTime: The expire time.
-  colorGemColor: The color gem color.
-  launchTick: The launch tick.
-  handle: The handle of projectile.
-  fullName: The full name of projectile.
-  name: The short name of projectile.
-OnLinearProjectileCreate(data: {source: CNPC, origin: Vector, velocity: Vector, particleIndex: integer, handle: integer, acceleration: Vector, maxSpeed: number, fowRadius: number, distance: number, colorGemColor: integer, fullName: string, name: string})
-  Called when new linear projectile is created.
-  data: The data about the event.
-  source: The source entity.
-  origin: The origin.
-  velocity: The velocity.
-  particleIndex: The particle index.
-  handle: The handle of projectile.
-  acceleration: The acceleration.
-  maxSpeed: The max speed.
-  fowRadius: The fow radius.
-  distance: The distance.
-  colorGemColor: The color gem color.
-  fullName: The full name of projectile.
-  name: The short name of projectile.
-OnLinearProjectileDestroy(data: {handle: integer})
-  Called when linear projectile is destroyed.
-  data: The data about the event.
-  handle: The handle of projectile.
-OnParticleCreate(data: {index: integer, entity?: CNPC, entity_id: integer, entityForModifiers?: CNPC, entity_for_modifiers_id: integer, attachType: Enum.ParticleAttachment, fullName: string, name: string, hash: integer, particleNameIndex: integer})
-  Called when new particle is created.
-  data: The data about the event.
-  index: The index of particle.
-  entity: The entity.
-  entity_id: The entity id.
-  entityForModifiers: The entity for modifiers.
-  entity_for_modifiers_id: The entity for modifiers id.
-  attachType: The attach type.
-  fullName: The full name of particle.
-  name: The short name of particle.
-  hash: The hash of particle.
-  particleNameIndex: The particle name index.
-OnParticleUpdate(data: {index: integer, controlPoint: integer, position: Vector})
-  Called when particle is updated.
-  data: The data about the event.
-  index: The index of particle.
-  controlPoint: The control point.
-  position: The position.
-OnParticleUpdateFallback(data: {index: integer, controlPoint: integer, position: Vector})
-  Called when particle is updated. Alternative version for some particles.
-  data: The data about the event.
-  index: The index of particle.
-  controlPoint: The control point.
-  position: The position.
-OnParticleUpdateEntity(data: {index: integer, controlPoint: integer, entity: CEntity, entIdx: integer, attachType: Enum.ParticleAttachment, attachmentName: string, position: Vector, includeWearables: boolean})
-  Called when particle is updated on entity.
-  data: The data about the event.
-  index: The index of particle.
-  controlPoint: The control point.
-  entity: The entity.
-  entIdx: The entity id.
-  attachType: The attach type.
-  attachmentName: The attachment name.
-  position: The position.
-  includeWearables: Include wearables.
-OnParticleDestroy(data: {index: integer, destroyImmediately: boolean})
-  Called when particle is destroyed.
-  data: The data about the event.
-  index: The index of destroyed particle.
-  destroyImmediately: Destroy immediately.
-OnStartSound(data: {source?: CEntity, hash: integer, guid: integer, seed: integer, name: string, position: Vector})
-  Called when sound is started.
-  data: The data about the event.
-  source: The source of sound.
-  hash: The hash of sound.
-  guid: The guid of sound.
-  seed: The seed of sound.
-  name: The name of sound.
-  position: The position of sound.
-OnSpeak(data: {source: CNPC|nil, name: string}) -> boolean
-  Called every time unit/announcer talk. You could return false to prevent the sound from being played.
-  data: The data about the event.
-  source: The unit who speak.
-  name: The name of the sound.
-OnChatEvent(data: {type: integer, value: integer, value2: integer, value3: integer, playerid_1: integer, playerid_2: integer, playerid_3: integer, playerid_4: integer, playerid_5: integer, playerid_6: integer})
-  Called on chat event.
-  data: The data about the event.
-  type: The type of chat event.
-  value: The value of chat event.
-  value2: The value2 of chat event.
-  value3: The value3 of chat event.
-  playerid_1: The playerid_1 of chat event.
-  playerid_2: The playerid_2 of chat event.
-  playerid_3: The playerid_3 of chat event.
-  playerid_4: The playerid_4 of chat event.
-  playerid_5: The playerid_5 of chat event.
-  playerid_6: The playerid_6 of chat event.
-OnOverHeadEvent(data: {player_source:CPlayer|nil, player_target:CPlayer|nil, target_npc:CNPC, value:integer})
-  Called on event above the hero's head.
-  data: The table with the event info.
-OnUnitAddGesture(data: {npc?: CNPC, sequenceVariant: integer, playbackRate: number, fadeIn: number, fadeOut: number, slot: integer, activity: integer, sequenceName: string})
-  Called when a unit is added to a gesture.
-  data: The data about the event.
-  npc: The unit that is added to a gesture.
-  sequenceVariant: The sequence variant.
-  playbackRate: The playback rate.
-  fadeIn: The fade in.
-  fadeOut: The fade out.
-  slot: The slot.
-  activity: The activity.
-  sequenceName: The sequence name.
-OnPrepareUnitOrders(data: {player?: CPlayer, order: Enum.UnitOrder, target?: CEntity, position: Vector, ability?: CAbility, orderIssuer: Enum.PlayerOrderIssuer, npc?: CNPC, queue: boolean, showEffects: boolean, identifier: string}) -> boolean
-  Called on every player order. Return false to prevent the order from being executed.
-  data: The data about the event.
-  player: The player that issued the order.
-  order: The order type.
-  target: The target of the order.
-  position: The position of the order.
-  ability: The ability of the order.
-  orderIssuer: The order issuer.
-  npc: The unit of the order.
-  queue: If the order is queued.
-  showEffects: The show effects of the order.
-  identifier: Идентификатор приказа.
-OnGCMessage(data: {msg_type: number, size: number, binary_buffer_send?: userdata, binary_buffer_recv?: userdata}) -> boolean
-  Called when a game coordinator protobuff message is received. Return false to prevent the message from being sent (doesnt work with recieved messages). For more look at GC table description.
-  msg_type: The message type.
-  size: The size of the message.
-  binary_buffer_send: The binary buffer of the send message.
-  binary_buffer_recv: The binary buffer of the recieved message.
+Callbacks for lua Scripts should return a table with the following functions. If the table contains one of the functions below, it will be registered as a callback and will be called at the appropriate time.
+
+## OnScriptsLoaded
+
+`Callbacks.OnScriptsLoaded():` **`nil`**
+
+Called after all scripts are loaded.
+
+## OnDraw
+
+`Callbacks.OnDraw():` **`nil`**
+
+Called when the game is drawing. Works only in the game.\
+Recommended to use for drawing only.
+
+## OnFrame
+
+`Callbacks.OnFrame():` **`nil`**
+
+The same as OnDraw, but called in the menu too.
+
+## OnUpdate
+
+`Callbacks.OnUpdate():` **`nil`**
+
+Called every game update. Works only in the game.\
+Recommended to use for logic.
+
+## OnPreHumanizer
+
+`Callbacks.OnPreHumanizer():` **`nil`**
+
+TODO
+
+## OnUpdateEx
+
+`Callbacks.OnUpdateEx():` **`nil`**
+
+Called every game update. Same as OnUpdate but as well called in the menu.\
+Recommended to use for logic.
+
+## OnEntityCreate
+
+`Callbacks.OnEntityCreate(entity):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | The entity that was created. |
+
+Called when a new entity is created.
+
+## OnNpcSpawned
+
+`Callbacks.OnNpcSpawned(npc):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **npc** | **`CNpc`** | The npc that was created. |
+
+Called when a npc is spawned. Unlike OnAddEntity, the entity is fully initialized here.
+
+## OnEntityDestroy
+
+`Callbacks.OnEntityDestroy(entity):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | The entity that was destroyed. |
+
+Called when an entity is destroyed.
+
+## OnModifierCreate
+
+`Callbacks.OnModifierCreate(entity, modifier):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CNPC`**](NPC.md) | The entity that has the modifier. |
+| **modifier** | [**`CModifier`**](Modifier.md) | The modifier that was created. |
+
+Called when a modifier is created.
+
+## OnModifierDestroy
+
+`Callbacks.OnModifierDestroy(entity, modifier):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CNPC`**](NPC.md) | The entity that has the modifier. |
+| **modifier** | [**`CModifier`**](Modifier.md) | The modifier that was destroyed. |
+
+Called when a modifier is destroyed.
+
+## OnModifierUpdate
+
+`Callbacks.OnModifierUpdate(entity, modifier):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CNPC`**](NPC.md) | The entity that has the modifier. |
+| **modifier** | [**`CModifier`**](Modifier.md) | The modifier that was updated. |
+
+Called when a modifier is updated/refreshed.
+
+## OnEntityHurt
+
+This callback is called only in unsafe mode.
+
+`Callbacks.OnEntityHurt(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`{source:CEntity`** \ | **`nil, target:CEntity`** \ | **`nil, ability:CAbility`** \ | **`nil, damage:number}`** | The data about the event. |
+
+Called when an entity is hurt.
+
+## OnEntityKilled
+
+This callback is called only in unsafe mode.
+
+`Callbacks.OnEntityKilled(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`{source:CEntity`** \ | **`nil, target:CEntity`** \ | **`nil, ability:CAbility`** \ | **`nil}`** | The data about the event. |
+
+Called when an entity is killed.
+
+## OnFireEventClient
+
+This callback is called only in unsafe mode.
+
+`Callbacks.OnFireEventClient(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`{name:string, event:Event}`** | The data about the event. |
+
+Called when a game event is fired.
+
+## OnUnitAnimation
+
+`Callbacks.OnUnitAnimation(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**unit** | [**`CNPC`**](NPC.md) | The unit that played the animation. |
+| .**sequenceVariant** | **`number`** | The sequence variant. |
+| .**playbackRate** | **`number`** | The playback rate. |
+| .**castpoint** | **`number`** | The castpoint. |
+| .**type** | **`integer`** | The type. |
+| .**activity** | **`integer`** | The activity. |
+| .**sequence** | **`integer`** | The sequence. |
+| .**sequenceName** | **`string`** | The sequence name. |
+| .**lag\_compensation\_time** | **`number`** | The lag compensation time. |
+
+Called when a unit animation is played.
+
+## OnUnitAnimationEnd
+
+`Callbacks.OnUnitAnimationEnd(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**unit** | [**`CNPC`**](NPC.md) | The unit that played the animation. |
+| .**snap** | **`boolean`** | The snap. |
+
+Called when a unit animation ends.
+
+## OnProjectile
+
+`Callbacks.OnProjectile(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**source** | [**`CNPC`**](NPC.md) | The source entity. |
+| .**target** | [**`CNPC`**](NPC.md) | The target entity. |
+| .**ability** | [**`CAbility`**](Ability.md) | The ability linked to the projectile. |
+| .**moveSpeed** | **`integer`** | The move speed. |
+| .**sourceAttachment** | **`integer`** | The source attachment. |
+| .**particleSystemHandle** | **`integer`** | The particle system handle. |
+| .**dodgeable** | **`boolean`** | The dodgeable. |
+| .**isAttack** | **`boolean`** | The is attack. |
+| .**expireTime** | **`number`** | The expire time. |
+| .**maxImpactTime** | **`number`** | The max impact time. |
+| .**launch\_tick** | **`integer`** | The tick the pojectile was launched. |
+| .**colorGemColor** | **`integer`** | The color gem color. |
+| .**fullName** | **`string`** | The full name of projectile. |
+| .**name** | **`string`** | The short name of projectile. |
+| .**handle** | **`integer`** | The handle of projectile. |
+| .**target\_loc** | [**`Vector`**](Vector.md) | The location of the target. |
+| .**original\_move\_speed** | **`integer`** | The original move speed. |
+
+Called when new projectile is created.
+
+## OnProjectileLoc
+
+`Callbacks.OnProjectileLoc(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**target ****`[?]`** | [**`CNPC`**](NPC.md) | The source entity. `(default: nil)` |
+| .**sourceLoc** | [**`Vector`**](Vector.md) | The source location. |
+| .**targetLoc** | [**`Vector`**](Vector.md) | The target location. |
+| .**moveSpeed** | **`integer`** | The move speed. |
+| .**original\_move\_speed** | **`integer`** | The original move speed. |
+| .**particleSystemHandle** | **`integer`** | The particle system handle. |
+| .**dodgeable** | **`boolean`** | The dodgeable. |
+| .**isAttack** | **`boolean`** | The is attack. |
+| .**expireTime** | **`number`** | The expire time. |
+| .**colorGemColor** | **`integer`** | The color gem color. |
+| .**launchTick** | **`integer`** | The launch tick. |
+| .**handle** | **`integer`** | The handle of projectile. |
+| .**fullName** | **`string`** | The full name of projectile. |
+| .**name** | **`string`** | The short name of projectile. |
+
+Called when new projectile loc is created.
+
+## OnLinearProjectileCreate
+
+`Callbacks.OnLinearProjectileCreate(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**source** | [**`CNPC`**](NPC.md) | The source entity. |
+| .**origin** | [**`Vector`**](Vector.md) | The origin. |
+| .**velocity** | [**`Vector`**](Vector.md) | The velocity. |
+| .**particleIndex** | **`integer`** | The particle index. |
+| .**handle** | **`integer`** | The handle of projectile. |
+| .**acceleration** | [**`Vector`**](Vector.md) | The acceleration. |
+| .**maxSpeed** | **`number`** | The max speed. |
+| .**fowRadius** | **`number`** | The fow radius. |
+| .**distance** | **`number`** | The distance. |
+| .**colorGemColor** | **`integer`** | The color gem color. |
+| .**fullName** | **`string`** | The full name of projectile. |
+| .**name** | **`string`** | The short name of projectile. |
+
+Called when new linear projectile is created.
+
+## OnLinearProjectileDestroy
+
+`Callbacks.OnLinearProjectileDestroy(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**handle** | **`integer`** | The handle of projectile. |
+
+Called when linear projectile is destroyed.
+
+## OnParticleCreate
+
+`Callbacks.OnParticleCreate(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**index** | **`integer`** | The index of particle. |
+| .**entity ****`[?]`** | [**`CNPC`**](NPC.md) | The entity. `(default: nil)` |
+| .**entity\_id** | **`integer`** | The entity id. |
+| .**entityForModifiers ****`[?]`** | [**`CNPC`**](NPC.md) | The entity for modifiers. `(default: nil)` |
+| .**entity\_for\_modifiers\_id** | **`integer`** | The entity for modifiers id. |
+| .**attachType** | [**`Enum.ParticleAttachment`**](Enums.md#enum.particleattachment) | The attach type. |
+| .**fullName** | **`string`** | The full name of particle. |
+| .**name** | **`string`** | The short name of particle. |
+| .**hash** | **`integer`** | The hash of particle. |
+| .**particleNameIndex** | **`integer`** | The particle name index. |
+
+Called when new particle is created.
+
+## OnParticleUpdate
+
+`Callbacks.OnParticleUpdate(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**index** | **`integer`** | The index of particle. |
+| .**controlPoint** | **`integer`** | The control point. |
+| .**position** | [**`Vector`**](Vector.md) | The position. |
+
+Called when particle is updated.
+
+## OnParticleUpdateFallback
+
+`Callbacks.OnParticleUpdateFallback(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**index** | **`integer`** | The index of particle. |
+| .**controlPoint** | **`integer`** | The control point. |
+| .**position** | [**`Vector`**](Vector.md) | The position. |
+
+Called when particle is updated. Alternative version for some particles.
+
+## OnParticleUpdateEntity
+
+`Callbacks.OnParticleUpdateEntity(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**index** | **`integer`** | The index of particle. |
+| .**controlPoint** | **`integer`** | The control point. |
+| .**entity** | [**`CEntity`**](Entity.md) | The entity. |
+| .**entIdx** | **`integer`** | The entity id. |
+| .**attachType** | [**`Enum.ParticleAttachment`**](Enums.md#enum.particleattachment) | The attach type. |
+| .**attachmentName** | **`string`** | The attachment name. |
+| .**position** | [**`Vector`**](Vector.md) | The position. |
+| .**includeWearables** | **`boolean`** | Include wearables. |
+
+Called when particle is updated on entity.
+
+## OnParticleDestroy
+
+`Callbacks.OnParticleDestroy(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**index** | **`integer`** | The index of destroyed particle. |
+| .**destroyImmediately** | **`boolean`** | Destroy immediately. |
+
+Called when particle is destroyed.
+
+## OnStartSound
+
+`Callbacks.OnStartSound(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**source ****`[?]`** | [**`CEntity`**](Entity.md) | The source of sound. `(default: nil)` |
+| .**hash** | **`integer`** | The hash of sound. |
+| .**guid** | **`integer`** | The guid of sound. |
+| .**seed** | **`integer`** | The seed of sound. |
+| .**name** | **`string`** | The name of sound. |
+| .**position** | [**`Vector`**](Vector.md) | The position of sound. |
+
+Called when sound is started.
+
+## OnSpeak
+
+`Callbacks.OnSpeak(data):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**source** | [**`CNPC`**](NPC.md) \ | **`nil`** | The unit who speak. |
+| .**name** | **`string`** | The name of the sound. |
+
+Called every time unit/announcer talk. You could return false to prevent the sound from being played.
+
+## OnChatEvent
+
+`Callbacks.OnChatEvent(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**type** | **`integer`** | The type of chat event. |
+| .**value** | **`integer`** | The value of chat event. |
+| .**value2** | **`integer`** | The value2 of chat event. |
+| .**value3** | **`integer`** | The value3 of chat event. |
+| .**playerid\_1** | **`integer`** | The playerid\_1 of chat event. |
+| .**playerid\_2** | **`integer`** | The playerid\_2 of chat event. |
+| .**playerid\_3** | **`integer`** | The playerid\_3 of chat event. |
+| .**playerid\_4** | **`integer`** | The playerid\_4 of chat event. |
+| .**playerid\_5** | **`integer`** | The playerid\_5 of chat event. |
+| .**playerid\_6** | **`integer`** | The playerid\_6 of chat event. |
+
+Called on chat event.
+
+## OnOverHeadEvent
+
+`Callbacks.OnOverHeadEvent(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`{player_source:CPlayer`** \ | **`nil, player_target:CPlayer`** \ | **`nil, target_npc:CNPC, value:integer}`** | The table with the event info. |
+
+Called on event above the hero's head.
+
+## OnUnitAddGesture
+
+`Callbacks.OnUnitAddGesture(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**npc ****`[?]`** | [**`CNPC`**](NPC.md) | The unit that is added to a gesture. `(default: nil)` |
+| .**sequenceVariant** | **`integer`** | The sequence variant. |
+| .**playbackRate** | **`number`** | The playback rate. |
+| .**fadeIn** | **`number`** | The fade in. |
+| .**fadeOut** | **`number`** | The fade out. |
+| .**slot** | **`integer`** | The slot. |
+| .**activity** | **`integer`** | The activity. |
+| .**sequenceName** | **`string`** | The sequence name. |
+
+Called when a unit is added to a gesture.
+
+## OnPrepareUnitOrders
+
+`Callbacks.OnPrepareUnitOrders(data):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**player** | [**`CPlayer`**](Player.md) | The player that issued the order. |
+| .**order** | [**`Enum.UnitOrder`**](Enums.md#enum.unitorder) | The order type. |
+| .**target ****`[?]`** | [**`CEntity`**](Entity.md) | The target of the order. `(default: nil)` |
+| .**position** | [**`Vector`**](Vector.md) | The position of the order. |
+| .**ability ****`[?]`** | [**`CAbility`**](Ability.md) | The ability of the order. `(default: nil)` |
+| .**orderIssuer** | [**`Enum.PlayerOrderIssuer`**](Enums.md#enum.playerorderissuer) | The order issuer. |
+| .**npc** | [**`CNPC`**](NPC.md) | The unit of the order. |
+| .**queue** | **`boolean`** | If the order is queued. |
+| .**showEffects** | **`boolean`** | The show effects of the order. |
+
+Called on every player order. Return false to prevent the order from being executed.
+
+## OnGCMessage
+
+`Callbacks.OnGCMessage(data):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** |  |
+| .**msg\_type** | **`number`** | The message type. |
+| .**size** | **`number`** | The size of the message. |
+| .**binary\_buffer\_send ****`[?]`** | **`userdata`** | The binary buffer of the send message. `(default: nil)` |
+| .**binary\_buffer\_recv ****`[?]`** | **`userdata`** | The binary buffer of the recieved message. `(default: nil)` |
+
+Called when a game coordinator protobuff message is received. Return false to prevent the message\
+from being sent (doesnt work with recieved messages). For more look at GC table description.
+
+#### Example
+
 ```lua
 -- ongc_message.lua
 -- import protobuf and json libraries
@@ -245,8 +467,24 @@ return {
     end
 }
 ```
-OnSendNetMessage(data: {message_id: integer, msg_object: lightuserdata}) -> boolean
-  При отправке сообщения. msg_object действителен только в течение вызова.
+
+## OnSendNetMessage
+
+`Callbacks.OnSendNetMessage(data):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**message\_id** | **`number`** | The message id. |
+| .**message\_name** | **`string`** | The message name. |
+| .**buffer** | **`lightuserdata`** | The encoded buffer of the message. |
+| .**size** | **`number`** | The size of the message. |
+
+Called when a net message is sent. Return false to prevent the message from being sent. See\
+example
+
+#### Example
+
 ```lua
 -- onsend_netmsg.lua
 -- anti-mute script for dota 2
@@ -290,11 +528,21 @@ return {
     end
 }
 ```
-OnPostReceivedNetMessage(data: {message_id: number, msg_object: lightuserdata}) -> boolean
-  Called when a net message is received. Return false to prevent the message from being recieved
-  data: The data about the event.
-  message_id: The message id.
-  msg_object: The encoded buffer of the message.
+
+## OnPostReceivedNetMessage
+
+`Callbacks.OnPostReceivedNetMessage(data):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**message\_id** | **`number`** | The message id. |
+| .**msg\_object** | **`lightuserdata`** | The encoded buffer of the message. |
+
+Called when a net message is received. Return false to prevent the message from being recieved
+
+#### Example
+
 ```lua
 -- onrecv_netmsg.lua
 local protobuf = require('protobuf')
@@ -309,38 +557,73 @@ return {
         end
     end
 }
+
 ```
-OnGameEnd()
-  Called on game end. Recommended to use for zeroing.
-OnKeyEvent(data: {key: Enum.ButtonCode, event: Enum.EKeyEvent}) -> boolean
-  Called on key and mouse input. Return false to prevent the event from being processed.
-  data: The data about the event.
-  key: The key code.
-  event: Key event.
-OnUnitInventoryUpdated(data: CNPC)
-  Called on unit inventory updated.
-  data: The data about the event.
-OnSetDormant(npc: CNPC, type: Enum.DormancyType)
-  Called on NPC dormancy state changed.
-  npc: The target npc.
-  type: The type of change.
-OnGameRulesStateChange(data: {})
-  Called on gamestate change.
-  data: The table with new game state info.
-OnNpcDying(npc: CNPC)
-  Called on NPC dying.
-  npc: The target npc.
-OnThemeUpdate()
-  Called when the UI theme colors are changed. This includes animated theme transitions (called every frame during animation) and manual per-color edits via the theme color picker.
-OnGameThreadInit()
-  Вызывается в игровом потоке после OnScriptsLoaded.
-OnPreReload()
-  Перед перезагрузкой скриптов.
-OnTextInput(data: {key: integer})
-  Ввод текста. key содержит код символа.
-OnTargetProjectileDestroy(data: {source?: CNPC, target?: CNPC, ability?: CAbility, moveSpeed: integer, dodgeable: boolean, isAttack: boolean, expireTime: number, maxImpactTime: number, handle: integer, target_loc: Vector, location: Vector, original_move_speed: integer})
-  Уничтожение направленного снаряда.
-OnAddUnitOrder(data: {player?: CPlayer, order: Enum.UnitOrder, target?: CEntity, position: Vector, ability?: CAbility, orderIssuer: Enum.PlayerOrderIssuer, npc?: CNPC, queue: boolean, showEffects: boolean, identifier: string}) -> boolean
-  Перед добавлением приказа юниту. false отменяет добавление.
-OnUnitOrderAdded(data: {player?: CPlayer, order: Enum.UnitOrder, target?: CEntity, position: Vector, ability?: CAbility, orderIssuer: Enum.PlayerOrderIssuer, npc?: CNPC, queue: boolean, showEffects: boolean, identifier: string})
-  Приказ уже добавлен в очередь юнита.
+
+## OnGameEnd
+
+`Callbacks.OnGameEnd():` **`nil`**
+
+Called on game end.\
+Recommended to use for zeroing.
+
+## OnKeyEvent
+
+`Callbacks.OnKeyEvent(data):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`table`** | The data about the event. |
+| .**key** | [**`Enum.ButtonCode`**](Enums.md#enum.buttoncode) | The key code. |
+| .**event** | [**`Enum.EKeyEvent`**](Enums.md#enum.ekeyevent) | Key event. |
+
+Called on key and mouse input. Return false to prevent the event from being processed.
+
+## OnUnitInventoryUpdated
+
+`Callbacks.OnUnitInventoryUpdated(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | [**`CNPC`**](NPC.md) | The data about the event. |
+
+Called on unit inventory updated.
+
+## OnSetDormant
+
+`Callbacks.OnSetDormant(npc, type):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **npc** | [**`CNPC`**](NPC.md) | The target npc. |
+| **type** | [**`Enum.DormancyType`**](Enums.md#enum.dormancytype) | The type of change. |
+
+Called on NPC dormancy state changed.
+
+## OnGameRulesStateChange
+
+`Callbacks.OnGameRulesStateChange(data):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **data** | **`{}`** | The table with new game state info. |
+
+Called on gamestate change.
+
+## OnNpcDying
+
+`Callbacks.OnNpcDying(npc):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **npc** | [**`CNPC`**](NPC.md) | The target npc. |
+
+Called on NPC dying.
+
+## OnThemeUpdate
+
+`Callbacks.OnThemeUpdate():` **`nil`**
+
+Called when the UI theme colors are changed.\
+This includes animated theme transitions (called every frame during animation)\
+and manual per-color edits via the theme color picker.

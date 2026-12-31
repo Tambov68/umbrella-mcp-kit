@@ -1,163 +1,360 @@
 # Renderer
+
 Table to work with renderer.
 
-Renderer.SetDrawColor([r: integer = 255], [g: integer = 255], [b: integer = 255], [a: integer = 255])
-  Sets the color of the renderer.
-  r: Red color.
-  g: Green color.
-  b: Blue color.
-  a: Alpha color.
-Renderer.DrawLine(x0: integer, y0: integer, x1: integer, y1: integer)
-  Draws a line.
-  x0: X coordinate of the first point.
-  y0: Y coordinate of the first point.
-  x1: X coordinate of the second point.
-  y1: Y coordinate of the second point.
-Renderer.DrawPolyLine(points: table)
-  Draws a polyline.
-  points: Table of points.
-Renderer.DrawPolyLineFilled(points: table)
-  Draws a filled polyline.
-  points: Table of points.
-Renderer.DrawFilledRect(x: integer, y: integer, w: integer, h: integer)
-  Draws a filled rectangle.
-  x: X coordinate of the rectangle.
-  y: Y coordinate of the rectangle.
-  w: Width of the rectangle.
-  h: Height of the rectangle.
-Renderer.DrawOutlineRect(x: integer, y: integer, w: integer, h: integer)
-  Draws an outlined rectangle.
-  x: X coordinate of the rectangle.
-  y: Y coordinate of the rectangle.
-  w: Width of the rectangle.
-  h: Height of the rectangle.
-Renderer.DrawOutlineCircle(x: integer, y: integer, r: integer, s: integer)
-  Draws an outlined circle.
-  x: X coordinate of the circle.
-  y: Y coordinate of the circle.
-  r: Radius of the circle.
-  s: Segments of the circle.
-Renderer.DrawFilledCircle(x: integer, y: integer, r: integer)
-  Draws a filled circle.
-  x: X coordinate of the circle.
-  y: Y coordinate of the circle.
-  r: Radius of the circle.
-Renderer.DrawOutlineRoundedRect(x: integer, y: integer, w: integer, h: integer, radius: integer)
-  Draws an outlined rounded rectangle.
-  x: X coordinate of the rectangle.
-  y: Y coordinate of the rectangle.
-  w: Width of the rectangle.
-  h: Height of the rectangle.
-  radius: Radius of the rectangle.
-Renderer.DrawFilledRoundedRect(x: integer, y: integer, w: integer, h: integer, radius: integer)
-  Draws a filled rounded rectangle.
-  x: X coordinate of the rectangle.
-  y: Y coordinate of the rectangle.
-  w: Width of the rectangle.
-  h: Height of the rectangle.
-  radius: Radius of the rectangle.
-Renderer.DrawOutlineTriangle(points: table)
-  Draws an outlined triangle.
-  points: Table of points.
-Renderer.DrawFilledTriangle(points: table)
-  Draws a filled triangle.
-  points: Table of points.
-Renderer.DrawTexturedPolygon(points: table, texture: integer)
-  Draws a textured polygon.
-  points: Table of points.
-  texture: Texture handle.
-Renderer.LoadFont(name: string, size: integer, flags: integer, weight: integer) -> integer
-  Loads a font.
-  name: Name of the font.
-  size: Size of the font.
-  flags: Font flags.
-  weight: Font weight.
-Renderer.DrawText(font: integer, x: integer, y: integer, text: string)
-  Draws a text.
-  font: Font handle.
-  x: X coordinate of the text.
-  y: Y coordinate of the text.
-  text: Text to draw.
-Renderer.WorldToScreen(pos: Vector) -> integer, integer, boolean
-  Converts world coordinates to screen coordinates. Returns x, y and visible.
-  pos: World coordinates.
-Renderer.GetScreenSize() -> integer, integer
-  Returns screen size.
-Renderer.GetTextSize(font: integer, text: string) -> integer, integer
-  Returns text size.
-  font: Font handle.
-  text: Text to measure.
-Renderer.LoadImage(path: string) -> integer
-  Loads an image. Returns image handle.
-  path: Path to the image.
-Renderer.DrawImage(handle: integer, x: integer, y: integer, w: integer, h: integer)
-  Draws an image.
-  handle: Image handle.
-  x: X coordinate of the image.
-  y: Y coordinate of the image.
-  w: Width of the image.
-  h: Height of the image.
-Renderer.DrawImageCentered(handle: integer, x: integer, y: integer, w: integer, h: integer)
-  Draws an image centered.
-  handle: Image handle.
-  x: X coordinate of the image.
-  y: Y coordinate of the image.
-  w: Width of the image.
-  h: Height of the image.
-Renderer.GetImageSize(handle: integer) -> integer, integer
-  Returns image size.
-  handle: Image handle.
-Renderer.DrawFilledRectFade(x0: integer, y0: integer, x1: integer, y1: integer, alpha0: integer, alpha1: integer, bHorizontal: boolean)
-  Draws a filled rectangle with fade.
-  x0: X coordinate of the rectangle.
-  y0: Y coordinate of the rectangle.
-  x1: X coordinate of the rectangle.
-  y1: Y coordinate of the rectangle.
-  alpha0: Alpha of the first point.
-  alpha1: Alpha of the second point.
-  bHorizontal: Horizontal fade.
-Renderer.DrawFilledGradRect(x0: integer, y0: integer, x1: integer, y1: integer, r: integer, g: integer, b: integer, a: integer, r2: integer, g2: integer, b2: integer, a2: integer, bHorizontal: boolean)
-  Draws a filled gradient rectangle.
-  x0: X coordinate of the rectangle.
-  y0: Y coordinate of the rectangle.
-  x1: X coordinate of the rectangle.
-  y1: Y coordinate of the rectangle.
-  r: Red color of the first point.
-  g: Green color of the first point.
-  b: Blue color of the first point.
-  a: Alpha color of the first point.
-  r2: Red color of the second point.
-  g2: Green color of the second point.
-  b2: Blue color of the second point.
-  a2: Alpha color of the second point.
-  bHorizontal: Horizontal gradient.
-Renderer.DrawGlow(x0: integer, y0: integer, w: integer, h: integer, thickness: integer, obj_rounding: integer)
-  Draws a glow.
-  x0: X coordinate of the rectangle.
-  y0: Y coordinate of the rectangle.
-  w: Width of the rectangle.
-  h: Height of the rectangle.
-  thickness: Thickness of the glow.
-  obj_rounding: Rounding of the glow.
-Renderer.DrawBlur(x0: number, y0: number, w: number, h: number, strength: number, rounding: number, alpha: number)
-  Draws a blur.
-  x0: X coordinate of the rectangle.
-  y0: Y coordinate of the rectangle.
-  w: Width of the rectangle.
-  h: Height of the rectangle.
-  strength: Strength of the blur.
-  rounding: Rounding of the blur.
-  alpha: Alpha of the blur.
-Renderer.PushClip(x: integer, y: integer, w: integer, h: integer, intersect: boolean)
-  Pushes a clip rect.
-  x: X coordinate of the rectangle.
-  y: Y coordinate of the rectangle.
-  w: Width of the rectangle.
-  h: Height of the rectangle.
-  intersect: Intersect with the previous clip.
-Renderer.PopClip()
-  Pops a clip rect.
-Renderer.DrawCenteredNotification(text: string, duration: number)
-  Draws a centered notification.
-  text: Text to draw.
-  duration: Duration of the notification.
+## SetDrawColor
+
+`Renderer.SetDrawColor([r], [g], [b], [a]):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **r ****`[?]`** | **`integer`** | Red color. `(default: 255)` |
+| **g ****`[?]`** | **`integer`** | Green color. `(default: 255)` |
+| **b ****`[?]`** | **`integer`** | Blue color. `(default: 255)` |
+| **a ****`[?]`** | **`integer`** | Alpha color. `(default: 255)` |
+
+Sets the color of the renderer.
+
+## DrawLine
+
+`Renderer.DrawLine(x0, y0, x1, y1):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x0** | **`integer`** | X coordinate of the first point. |
+| **y0** | **`integer`** | Y coordinate of the first point. |
+| **x1** | **`integer`** | X coordinate of the second point. |
+| **y1** | **`integer`** | Y coordinate of the second point. |
+
+Draws a line.
+
+## DrawPolyLine
+
+`Renderer.DrawPolyLine(points):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **points** | **`table`** | Table of points. |
+
+Draws a polyline.
+
+## DrawPolyLineFilled
+
+`Renderer.DrawPolyLineFilled(points):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **points** | **`table`** | Table of points. |
+
+Draws a filled polyline.
+
+## DrawFilledRect
+
+`Renderer.DrawFilledRect(x, y, w, h):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`integer`** | X coordinate of the rectangle. |
+| **y** | **`integer`** | Y coordinate of the rectangle. |
+| **w** | **`integer`** | Width of the rectangle. |
+| **h** | **`integer`** | Height of the rectangle. |
+
+Draws a filled rectangle.
+
+## DrawOutlineRect
+
+`Renderer.DrawOutlineRect(x, y, w, h):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`integer`** | X coordinate of the rectangle. |
+| **y** | **`integer`** | Y coordinate of the rectangle. |
+| **w** | **`integer`** | Width of the rectangle. |
+| **h** | **`integer`** | Height of the rectangle. |
+
+Draws an outlined rectangle.
+
+## DrawOutlineCircle
+
+`Renderer.DrawOutlineCircle(x, y, r, s):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`integer`** | X coordinate of the circle. |
+| **y** | **`integer`** | Y coordinate of the circle. |
+| **r** | **`integer`** | Radius of the circle. |
+| **s** | **`integer`** | Segments of the circle. |
+
+Draws an outlined circle.
+
+## DrawFilledCircle
+
+`Renderer.DrawFilledCircle(x, y, r):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`integer`** | X coordinate of the circle. |
+| **y** | **`integer`** | Y coordinate of the circle. |
+| **r** | **`integer`** | Radius of the circle. |
+
+Draws a filled circle.
+
+## DrawOutlineRoundedRect
+
+`Renderer.DrawOutlineRoundedRect(x, y, w, h, radius):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`integer`** | X coordinate of the rectangle. |
+| **y** | **`integer`** | Y coordinate of the rectangle. |
+| **w** | **`integer`** | Width of the rectangle. |
+| **h** | **`integer`** | Height of the rectangle. |
+| **radius** | **`integer`** | Radius of the rectangle. |
+
+Draws an outlined rounded rectangle.
+
+## DrawFilledRoundedRect
+
+`Renderer.DrawFilledRoundedRect(x, y, w, h, radius):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`integer`** | X coordinate of the rectangle. |
+| **y** | **`integer`** | Y coordinate of the rectangle. |
+| **w** | **`integer`** | Width of the rectangle. |
+| **h** | **`integer`** | Height of the rectangle. |
+| **radius** | **`integer`** | Radius of the rectangle. |
+
+Draws a filled rounded rectangle.
+
+## DrawOutlineTriangle
+
+`Renderer.DrawOutlineTriangle(points):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **points** | **`table`** | Table of points. |
+
+Draws an outlined triangle.
+
+## DrawFilledTriangle
+
+`Renderer.DrawFilledTriangle(points):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **points** | **`table`** | Table of points. |
+
+Draws a filled triangle.
+
+## DrawTexturedPolygon
+
+`Renderer.DrawTexturedPolygon(points, texture):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **points** | **`table`** | Table of points. |
+| **texture** | **`integer`** | Texture handle. |
+
+Draws a textured polygon.
+
+## LoadFont
+
+`Renderer.LoadFont(name, size, flags, weight):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **name** | **`string`** | Name of the font. |
+| **size** | **`integer`** | Size of the font. |
+| **flags** | **`integer`** | Font flags. |
+| **weight** | **`integer`** | Font weight. |
+
+Loads a font.
+
+## DrawText
+
+`Renderer.DrawText(font, x, y, text):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **font** | **`integer`** | Font handle. |
+| **x** | **`integer`** | X coordinate of the text. |
+| **y** | **`integer`** | Y coordinate of the text. |
+| **text** | **`string`** | Text to draw. |
+
+Draws a text.
+
+## WorldToScreen
+
+`Renderer.WorldToScreen(pos):` **`integer`**, **`integer`**, **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **pos** | [**`Vector`**](Vector.md) | World coordinates. |
+
+Converts world coordinates to screen coordinates. Returns x, y and visible.
+
+## GetScreenSize
+
+`Renderer.GetScreenSize():` **`integer`**, **`integer`**
+
+Returns screen size.
+
+## GetTextSize
+
+`Renderer.GetTextSize(font, text):` **`integer`**, **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **font** | **`integer`** | Font handle. |
+| **text** | **`string`** | Text to measure. |
+
+Returns text size.
+
+## LoadImage
+
+`Renderer.LoadImage(path):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **path** | **`string`** | Path to the image. |
+
+Loads an image. Returns image handle.
+
+## DrawImage
+
+`Renderer.DrawImage(handle, x, y, w, h):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **handle** | **`integer`** | Image handle. |
+| **x** | **`integer`** | X coordinate of the image. |
+| **y** | **`integer`** | Y coordinate of the image. |
+| **w** | **`integer`** | Width of the image. |
+| **h** | **`integer`** | Height of the image. |
+
+Draws an image.
+
+## DrawImageCentered
+
+`Renderer.DrawImageCentered(handle, x, y, w, h):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **handle** | **`integer`** | Image handle. |
+| **x** | **`integer`** | X coordinate of the image. |
+| **y** | **`integer`** | Y coordinate of the image. |
+| **w** | **`integer`** | Width of the image. |
+| **h** | **`integer`** | Height of the image. |
+
+Draws an image centered.
+
+## GetImageSize
+
+`Renderer.GetImageSize(handle):` **`integer`**, **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **handle** | **`integer`** | Image handle. |
+
+Returns image size.
+
+## DrawFilledRectFade
+
+`Renderer.DrawFilledRectFade(x0, y0, x1, y1, alpha0, alpha1, bHorizontal):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x0** | **`integer`** | X coordinate of the rectangle. |
+| **y0** | **`integer`** | Y coordinate of the rectangle. |
+| **x1** | **`integer`** | X coordinate of the rectangle. |
+| **y1** | **`integer`** | Y coordinate of the rectangle. |
+| **alpha0** | **`integer`** | Alpha of the first point. |
+| **alpha1** | **`integer`** | Alpha of the second point. |
+| **bHorizontal** | **`boolean`** | Horizontal fade. |
+
+Draws a filled rectangle with fade.
+
+## DrawFilledGradRect
+
+`Renderer.DrawFilledGradRect(x0, y0, x1, y1, r, g, b, a, r2, g2, b2, a2, bHorizontal):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x0** | **`integer`** | X coordinate of the rectangle. |
+| **y0** | **`integer`** | Y coordinate of the rectangle. |
+| **x1** | **`integer`** | X coordinate of the rectangle. |
+| **y1** | **`integer`** | Y coordinate of the rectangle. |
+| **r** | **`integer`** | Red color of the first point. |
+| **g** | **`integer`** | Green color of the first point. |
+| **b** | **`integer`** | Blue color of the first point. |
+| **a** | **`integer`** | Alpha color of the first point. |
+| **r2** | **`integer`** | Red color of the second point. |
+| **g2** | **`integer`** | Green color of the second point. |
+| **b2** | **`integer`** | Blue color of the second point. |
+| **a2** | **`integer`** | Alpha color of the second point. |
+| **bHorizontal** | **`boolean`** | Horizontal gradient. |
+
+Draws a filled gradient rectangle.
+
+## DrawGlow
+
+`Renderer.DrawGlow(x0, y0, w, h, thickness, obj_rounding):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x0** | **`integer`** | X coordinate of the rectangle. |
+| **y0** | **`integer`** | Y coordinate of the rectangle. |
+| **w** | **`integer`** | Width of the rectangle. |
+| **h** | **`integer`** | Height of the rectangle. |
+| **thickness** | **`integer`** | Thickness of the glow. |
+| **obj\_rounding** | **`integer`** | Rounding of the glow. |
+
+Draws a glow.
+
+## DrawBlur
+
+`Renderer.DrawBlur(x0, y0, w, h, strength, rounding, alpha):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x0** | **`number`** | X coordinate of the rectangle. |
+| **y0** | **`number`** | Y coordinate of the rectangle. |
+| **w** | **`number`** | Width of the rectangle. |
+| **h** | **`number`** | Height of the rectangle. |
+| **strength** | **`number`** | Strength of the blur. |
+| **rounding** | **`number`** | Rounding of the blur. |
+| **alpha** | **`number`** | Alpha of the blur. |
+
+Draws a blur.
+
+## PushClip
+
+`Renderer.PushClip(x, y, w, h, intersect):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`integer`** | X coordinate of the rectangle. |
+| **y** | **`integer`** | Y coordinate of the rectangle. |
+| **w** | **`integer`** | Width of the rectangle. |
+| **h** | **`integer`** | Height of the rectangle. |
+| **intersect** | **`boolean`** | Intersect with the previous clip. |
+
+Pushes a clip rect.
+
+## PopClip
+
+`Renderer.PopClip():` **`nil`**
+
+Pops a clip rect.
+
+## DrawCenteredNotification
+
+`Renderer.DrawCenteredNotification(text, duration):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **text** | **`string`** | Text to draw. |
+| **duration** | **`number`** | Duration of the notification. |
+
+Draws a centered notification.

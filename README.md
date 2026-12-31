@@ -7,21 +7,21 @@
 [![Platform](https://img.shields.io/badge/platform-Umbrella%20%7C%20Dota%202-orange.svg)](https://umbrella.dev)
 [![Language](https://img.shields.io/badge/language-Lua%205.4-purple.svg)](https://www.lua.org)
 [![MCP](https://img.shields.io/badge/MCP-enabled-brightgreen.svg)](https://modelcontextprotocol.io)
-[![API Docs](https://img.shields.io/badge/API%20docs-72%20modules-blue.svg)](docs/API)
+[![API Docs](https://img.shields.io/badge/API%20docs-92%20pages-blue.svg)](docs/API)
 [![Examples](https://img.shields.io/badge/examples-3%20scripts-yellow.svg)](docs/examples)
 
-**Complete development kit for Umbrella Lua scripting with 72 API modules, 5 comprehensive guides, 3 working examples, and MCP server integration for AI-powered development with Claude Code.**
+**Development kit for Umbrella Lua scripting with 92 API reference pages, 8 guides, 3 examples, and an MCP server for AI-assisted development with Claude Code.**
 
 ---
 
 ## 🚀 Features
 
-- **📚 Complete API Documentation** - 72 modules covering all Umbrella APIs (NPC, Entity, Render, Menu, Abilities, Items, etc.)
-- **📖 Comprehensive Guides** - 5 detailed guides (localization, menu, styling, game data, pills)
+- **📚 Bundled API Reference** - 92 checked-in pages, including the current API v2.0 reference and retained kit-specific pages
+- **📖 Comprehensive Guides** - 8 guides for localization, menus, styling, game data, qMCP, and Windguild
 - **💡 Working Examples** - 3 production-ready script examples (debug tool, auto phase boots, debugging)
 - **🤖 AI-Powered Development** - MCP server for Claude Code integration with luatool.exe
 - **🛠️ luatool.exe Integration** - Check scripts, get game data, create/migrate scripts
-- **⚡ One-Click Setup** - Automated installation script (setup.ps1)
+- **⚡ Automated Setup** - Installs the MCP server and optional references, then configures Claude Code
 - **🎯 Claude Code Ready** - `.claude/SKILL.md` for instant AI assistance
 - **🌐 Bilingual** - Full support for English and Russian
 
@@ -31,12 +31,12 @@
 
 | Component | Description | Count |
 |-----------|-------------|-------|
-| **API Documentation** | Complete Umbrella API reference | 72 modules |
-| **Guides** | Detailed how-to guides | 5 guides |
+| **API Documentation** | 90 API v2.0 pages plus 2 kit-specific pages | 92 pages |
+| **Guides** | Detailed how-to guides | 8 guides |
 | **Examples** | Working script examples | 3 scripts |
 | **MCP Server** | AI integration tools | 8 tools |
 | **luatool.exe** | Umbrella development utility | 133 KB |
-| **Total Documentation** | Lines of documentation | 10,000+ |
+| **Total Documentation** | Lines of Markdown documentation | 18,000+ |
 
 ---
 
@@ -46,10 +46,10 @@
 
 | Feature | Standard Docs | Umbrella MCP Kit |
 |---------|---------------|------------------|
-| **API Coverage** | Scattered across forums | ✅ 72 modules organized |
+| **API Coverage** | Scattered across forums | ✅ 92 reference pages organized |
 | **Code Examples** | Minimal examples | ✅ 3 production-ready scripts |
 | **AI Integration** | None | ✅ MCP server + Claude Code |
-| **Auto Setup** | Manual configuration | ✅ One-click setup.ps1 |
+| **Auto Setup** | Manual configuration | ✅ Automated setup.ps1 |
 | **Game Data Access** | Manual lookup | ✅ luatool.exe integration |
 | **Syntax Checking** | In-game errors only | ✅ Pre-flight validation |
 | **Localization** | Manual qLocalizer setup | ✅ Built-in with examples |
@@ -74,19 +74,14 @@
 .\setup.ps1
 ```
 
-The script will:
-1. ✅ Check for Umbrella installation
-2. ✅ Verify Node.js installation
-3. ✅ Build MCP server
-4. ✅ Configure Claude Code
-5. ✅ Copy luatool.exe to PATH
+The script checks Node.js, optionally detects Umbrella, attempts to install the optional Windguild reference files, builds the MCP server, and configures Claude Code when its settings are present. It can also add `luatool.exe` to PATH after confirmation.
 
 #### Option 2: Manual Setup
 
 1. **Extract the kit**
    ```powershell
-   # Extract to your preferred location
-   Expand-Archive Umbrella-MCP-DevKit-v1.0.zip -DestinationPath C:\Dev\umbrella-kit
+   # Extract the ZIP downloaded from GitHub
+   Expand-Archive .\umbrella-mcp-kit-main.zip -DestinationPath C:\Dev\umbrella-kit
    ```
 
 2. **Build MCP server**
@@ -122,28 +117,33 @@ The script will:
 
 ### API Documentation
 
-All 72 API modules are documented in [`docs/API/`](docs/API):
+The checked-in [`docs/API/`](docs/API) contains 92 Markdown reference pages:
+
+> **Reference scope:** 90 pages are synchronized from Umbrella API v2.0; the kit-specific `GameCoordinator.md` and `Guide.md` are retained as well. `umbrella_get_api` serves only the checked-in snapshot, which may lag later upstream changes.
 
 - **Core**: Entity, NPC, Hero, Player, Ability, Item, Modifier
 - **Rendering**: Render, Renderer, Particle, MiniMap, Panorama
 - **Game**: GameRules, Engine, GlobalVars, Input, GridNav
-- **UI**: Menu (30KB documentation with all widgets)
+- **UI**: Menu and the individual `CMenu*` widget references
 - **Math**: Vector, Vec2, Angle, Color, Vertex
 - **Utilities**: Config, Log, Localizer, Humanizer, Chronos
 - **Network**: HTTP, Chat, Steam, NetChannel
-- **And 50+ more modules**
+- **Additional**: game objects, collections, enums, and menu components
 
 📚 [**Browse Full API Documentation →**](docs/API)
 
 ### Guides
 
-5 comprehensive guides in [`docs/guides/`](docs/guides):
+8 guides in [`docs/guides/`](docs/guides):
 
 1. **localization.md** - qLocalizer integration guide
-2. **menu.md** - Menu system best practices
-3. **style.md** - UI styling guidelines
-4. **game-data.md** - Working with game data
-5. **pill.md** - Creating pill UI elements
+2. **qlocalization-reference.md** - qLocalizer reference
+3. **menu.md** - Menu system best practices
+4. **style.md** - UI styling guidelines
+5. **game-data.md** - Working with game data
+6. **pill.md** - Creating pill UI elements
+7. **qmcp-integration.md** - qMCP runtime bridge integration
+8. **windguild.md** - Windguild annotations and optional client scan
 
 📖 [**Browse All Guides →**](docs/guides)
 
@@ -220,6 +220,25 @@ umbrella_get_api({
 })
 ```
 
+### 7. `umbrella_windguild`
+List Windguild annotations or read a module. These are reference declarations, not scripts to run.
+
+```typescript
+umbrella_windguild({
+  module: "helpers/XHelpers/XNeutralCamps",
+  start: 1
+})
+```
+
+### 8. `umbrella_windguild_status`
+Read results from a completed local Windguild scan. Set `UMBRELLA_DEBUG_LOG` before starting the MCP server.
+
+```typescript
+umbrella_windguild_status({
+  phase: "game"
+})
+```
+
 ---
 
 
@@ -278,26 +297,37 @@ This kit **complements** [qMCP](https://github.com/qfun/qMCP) (Lua↔MCP runtime
 ```
 umbrella-mcp-kit/
 ├── docs/
-│   ├── API/              # 72 API documentation files
+│   ├── API/              # 92 Markdown reference pages
 │   │   ├── NPC.md
 │   │   ├── Entity.md
 │   │   ├── Render.md
-│   │   └── ... (69 more)
-│   ├── guides/           # 5 comprehensive guides
+│   │   └── ... (89 more)
+│   ├── guides/           # 8 guides
 │   │   ├── localization.md
+│   │   ├── qlocalization-reference.md
 │   │   ├── menu.md
 │   │   ├── style.md
 │   │   ├── game-data.md
-│   │   └── pill.md
+│   │   ├── pill.md
+│   │   ├── qmcp-integration.md
+│   │   └── windguild.md
 │   ├── examples/         # 3 working script examples
 │   │   ├── 01-debug-script.lua
 │   │   ├── 02-example-script.lua
 │   │   └── 03-debugging.lua
+│   ├── windguild/        # Index and checksums; annotation files are installed separately
+│   │   ├── INDEX.md
+│   │   └── sha256.json
 │   └── README.md         # Documentation overview
 ├── MCP/
 │   ├── server/           # MCP server for Claude Code
 │   │   ├── src/
-│   │   │   └── index.ts
+│   │   │   ├── index.ts
+│   │   │   ├── process-runner.ts
+│   │   │   └── windguild.ts
+│   │   ├── test/
+│   │   │   ├── reference.test.mjs
+│   │   │   └── process-runner.test.mjs
 │   │   ├── package.json
 │   │   └── tsconfig.json
 │   └── runtime/
@@ -310,6 +340,9 @@ umbrella-mcp-kit/
 │   │   └── feature_request.md
 │   └── pull_request_template.md
 ├── setup.ps1             # Automated installation script
+├── install-windguild.ps1 # Optional pinned annotation installer
+├── diagnostics/
+│   └── WindguildCheck.lua
 ├── README.md             # This file
 ├── LICENSE               # MIT License
 ├── CONTRIBUTING.md       # Contribution guidelines
