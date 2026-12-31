@@ -13,7 +13,7 @@ This guide explains how **qMCP runtime bridge** and **Umbrella MCP Development K
 **Purpose:** Development tools for writing scripts **outside the game**
 
 **Features:**
-- 72 API documentation modules
+- 92 API reference pages
 - luatool.exe integration (check, data, new, migrate)
 - 3 working script examples
 - MCP server for Claude Code
@@ -121,7 +121,7 @@ Game (Lua scripts) → HTTP (localhost:4000) → Python Server → MCP → AI
 
 ```powershell
 # Extract kit
-Expand-Archive Umbrella-MCP-DevKit-v1.0.zip -DestinationPath C:\Dev\umbrella-kit
+   Expand-Archive .\umbrella-mcp-kit-main.zip -DestinationPath C:\Dev\umbrella-kit
 
 # Run automated setup
 cd C:\Dev\umbrella-kit
