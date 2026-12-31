@@ -9,19 +9,51 @@ import {
   McpError,
   ErrorCode,
 } from "@modelcontextprotocol/sdk/types.js";
-import { exec } from "child_process";
-import { promisify } from "util";
 import { readFile } from "fs/promises";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { runFile } from "./process-runner.js";
 
-const execAsync = promisify(exec);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 // Path to luatool.exe (relative to MCP server)
 const LUATOOL_PATH = join(__dirname, "../../runtime/luatool.exe");
 const API_DOCS_PATH = join(__dirname, "../../../docs/API");
+
+function getArgumentRecord(args: unknown): Record<string, unknown> {
+  if (typeof args !== "object" || args === null || Array.isArray(args)) return {};
+  return args as Record<string, unknown>;
+}
+
+function requiredString(args: unknown, key: string): string {
+  const value = getArgumentRecord(args)[key];
+  if (typeof value !== "string" || value.trim().length === 0 || value.includes("\0")) {
+    throw new Error(`${key} must be a non-empty string`);
+  }
+  return value;
+}
+
+function optionalString(args: unknown, key: string): string | undefined {
+  if (getArgumentRecord(args)[key] === undefined) return undefined;
+  return requiredString(args, key);
+}
+
+function optionalBoolean(args: unknown, key: string): boolean | undefined {
+  const value = getArgumentRecord(args)[key];
+  if (value === undefined) return undefined;
+  if (typeof value !== "boolean") throw new Error(`${key} must be a boolean`);
+  return value;
+}
+
+function commandErrorText(error: unknown): string {
+  if (!(error instanceof Error)) return String(error);
+  const details = error as Error & { stdout?: string; stderr?: string };
+  const stdout = details.stdout?.trimEnd();
+  const stderr = details.stderr?.trimEnd();
+  const output = [stdout, stderr ? `Stderr: ${stderr}` : undefined].filter(Boolean).join("\n");
+  return output || error.message;
+}
 
 class UmbrellaMCPServer {
   private server: Server;
@@ -59,10 +91,12 @@ class UmbrellaMCPServer {
             properties: {
               file_path: {
                 type: "string",
+                minLength: 1,
                 description: "Path to the .lua script file to check",
               },
               against: {
                 type: "string",
+                minLength: 1,
                 description: "Optional path to compare against (to detect breaking changes in menu items)",
               },
               with_log: {
@@ -86,6 +120,7 @@ class UmbrellaMCPServer {
               },
               name: {
                 type: "string",
+                minLength: 1,
                 description: "Name of ability/item/unit, or search query for 'find' type",
               },
             },
@@ -100,14 +135,17 @@ class UmbrellaMCPServer {
             properties: {
               file_path: {
                 type: "string",
+                minLength: 1,
                 description: "Path where the new .lua script will be created",
               },
               title: {
                 type: "string",
+                minLength: 1,
                 description: "Optional script title for the menu (defaults to filename)",
               },
               prefix: {
                 type: "string",
+                pattern: "^[A-Za-z]{2,3}$",
                 description: "Optional 2-3 letter prefix for localization keys",
               },
             },
@@ -122,10 +160,12 @@ class UmbrellaMCPServer {
             properties: {
               file_path: {
                 type: "string",
+                minLength: 1,
                 description: "Path to the existing .lua script to migrate",
               },
               prefix: {
                 type: "string",
+                pattern: "^[A-Za-z]{2,3}$",
                 description: "2-3 letter prefix for localization keys",
               },
             },
@@ -192,30 +232,26 @@ class UmbrellaMCPServer {
               `Unknown tool: ${request.params.name}`
             );
         }
-      } catch (error: any) {
+      } catch (error: unknown) {
+        if (error instanceof McpError) throw error;
         throw new McpError(
           ErrorCode.InternalError,
-          `Tool execution failed: ${error.message}`
+          `Tool execution failed: ${error instanceof Error ? error.message : String(error)}`
         );
       }
     });
   }
 
-  private async handleCheck(args: any) {
-    const { file_path, against, with_log } = args;
-
-    let command = `"${LUATOOL_PATH}" check "${file_path}"`;
-    if (against) {
-      command += ` --against "${against}"`;
-    }
-    if (with_log) {
-      command += ` --log`;
-    }
+  private async handleCheck(args: unknown) {
+    const filePath = requiredString(args, "file_path");
+    const against = optionalString(args, "against");
+    const withLog = optionalBoolean(args, "with_log") ?? false;
+    const commandArgs = ["check", filePath];
+    if (against !== undefined) commandArgs.push("--against", against);
+    if (withLog) commandArgs.push("--log");
 
     try {
-      const { stdout, stderr } = await execAsync(command, {
-        encoding: "utf8",
-      });
+      const { stdout, stderr } = await runFile(LUATOOL_PATH, commandArgs);
 
       return {
         content: [
@@ -225,29 +261,27 @@ class UmbrellaMCPServer {
           },
         ],
       };
-    } catch (error: any) {
-      // luatool.exe returns non-zero exit code on warnings/errors
+    } catch (error: unknown) {
       return {
         content: [
           {
             type: "text",
-            text: `Script check found issues:\n\n${error.stdout || error.message}`,
+            text: `Script check found issues:\n\n${commandErrorText(error)}`,
           },
         ],
       };
     }
   }
 
-  private async handleData(args: any) {
-    const { type, name } = args;
-
-    let command = `"${LUATOOL_PATH}" data ${type}`;
-    if (name) {
-      command += ` ${name}`;
+  private async handleData(args: unknown) {
+    const type = requiredString(args, "type");
+    if (!["ability", "item", "unit", "find"].includes(type)) {
+      throw new Error("type must be ability, item, unit, or find");
     }
+    const name = requiredString(args, "name");
 
     try {
-      const { stdout } = await execAsync(command, { encoding: "utf8" });
+      const { stdout } = await runFile(LUATOOL_PATH, ["data", type, name]);
 
       return {
         content: [
@@ -257,24 +291,24 @@ class UmbrellaMCPServer {
           },
         ],
       };
-    } catch (error: any) {
-      throw new Error(`Failed to get game data: ${error.message}`);
+    } catch (error: unknown) {
+      throw new Error(`Failed to get game data: ${commandErrorText(error)}`);
     }
   }
 
-  private async handleNew(args: any) {
-    const { file_path, title, prefix } = args;
-
-    let command = `"${LUATOOL_PATH}" new "${file_path}"`;
-    if (title) {
-      command += ` --title "${title}"`;
+  private async handleNew(args: unknown) {
+    const filePath = requiredString(args, "file_path");
+    const title = optionalString(args, "title");
+    const prefix = optionalString(args, "prefix");
+    if (prefix !== undefined && !/^[A-Za-z]{2,3}$/.test(prefix)) {
+      throw new Error("prefix must contain 2 or 3 ASCII letters");
     }
-    if (prefix) {
-      command += ` --prefix ${prefix}`;
-    }
+    const commandArgs = ["new", filePath];
+    if (title !== undefined) commandArgs.push("--title", title);
+    if (prefix !== undefined) commandArgs.push("--prefix", prefix);
 
     try {
-      const { stdout } = await execAsync(command, { encoding: "utf8" });
+      const { stdout } = await runFile(LUATOOL_PATH, commandArgs);
 
       return {
         content: [
@@ -284,18 +318,20 @@ class UmbrellaMCPServer {
           },
         ],
       };
-    } catch (error: any) {
-      throw new Error(`Failed to create new script: ${error.message}`);
+    } catch (error: unknown) {
+      throw new Error(`Failed to create new script: ${commandErrorText(error)}`);
     }
   }
 
-  private async handleMigrate(args: any) {
-    const { file_path, prefix } = args;
-
-    const command = `"${LUATOOL_PATH}" migrate "${file_path}" --prefix ${prefix}`;
+  private async handleMigrate(args: unknown) {
+    const filePath = requiredString(args, "file_path");
+    const prefix = requiredString(args, "prefix");
+    if (!/^[A-Za-z]{2,3}$/.test(prefix)) {
+      throw new Error("prefix must contain 2 or 3 ASCII letters");
+    }
 
     try {
-      const { stdout } = await execAsync(command, { encoding: "utf8" });
+      const { stdout } = await runFile(LUATOOL_PATH, ["migrate", filePath, "--prefix", prefix]);
 
       return {
         content: [
@@ -305,16 +341,14 @@ class UmbrellaMCPServer {
           },
         ],
       };
-    } catch (error: any) {
-      throw new Error(`Failed to migrate script: ${error.message}`);
+    } catch (error: unknown) {
+      throw new Error(`Failed to migrate script: ${commandErrorText(error)}`);
     }
   }
 
   private async handleVersion() {
-    const command = `"${LUATOOL_PATH}" version`;
-
     try {
-      const { stdout } = await execAsync(command, { encoding: "utf8" });
+      const { stdout } = await runFile(LUATOOL_PATH, ["version"]);
 
       return {
         content: [
@@ -324,15 +358,14 @@ class UmbrellaMCPServer {
           },
         ],
       };
-    } catch (error: any) {
-      throw new Error(`Failed to get version: ${error.message}`);
+    } catch (error: unknown) {
+      throw new Error(`Failed to get version: ${commandErrorText(error)}`);
     }
   }
 
-  private async handleGetAPI(args: any) {
-    const { module } = args;
-
-    if (typeof module !== "string" || !/^\w+$/.test(module)) throw Error("Invalid API module");
+  private async handleGetAPI(args: unknown) {
+    const module = requiredString(args, "module");
+    if (!/^\w+$/.test(module)) throw Error("Invalid API module");
     const apiFilePath = join(API_DOCS_PATH, `${module}.md`);
 
     try {
@@ -346,7 +379,7 @@ class UmbrellaMCPServer {
           },
         ],
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
       throw new Error(`API documentation not found for module '${module}'. Available modules are in docs/API/ directory.`);
     }
   }
