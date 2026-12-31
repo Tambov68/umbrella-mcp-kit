@@ -1,6 +1,6 @@
 ---
 name: umbrella-dev
-description: Umbrella Dota 2 Lua development tools with 72 API modules, luatool.exe integration, and comprehensive documentation. Use when writing, checking, or learning Umbrella scripts outside the game.
+description: Umbrella Dota 2 Lua development tools with 92 API reference pages, luatool.exe integration, and comprehensive documentation. Use when writing, checking, or learning Umbrella scripts outside the game.
 ---
 
 # Umbrella Development Kit
@@ -100,7 +100,7 @@ if ability and Ability.IsCastable(ability, NPC.GetMana(hero)) then
 end
 ```
 
-**72 API modules in `docs/API/`**
+**92 API reference pages in `docs/API/`**
 
 ---
 
@@ -199,8 +199,8 @@ Both work together:
 
 ## Documentation
 
-**API:** `docs/API/` - 72 modules  
-**Guides:** `docs/guides/` - 7 guides including qMCP  
+**API:** `docs/API/` - 92 reference pages  
+**Guides:** `docs/guides/` - 8 guides including qMCP and Windguild  
 **Examples:** `docs/examples/` - 3 scripts  
 **Reference:** `docs/README.md` - Full index
 
