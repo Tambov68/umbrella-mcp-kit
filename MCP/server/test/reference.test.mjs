@@ -34,7 +34,7 @@ test('stdio reads all public modules and all Windguild pages',async () => {
     assert.ok(installed.length === 0 || installed.length === names.length,
       'Windguild annotations must be either absent or fully installed');
     if(installed.length === 0){
-      assert.match(await call('umbrella_windguild',{module:names[0]}),/Run install-windguild\.ps1/);
+      await assert.rejects(call('umbrella_windguild',{module:names[0]}),/Run install-windguild\.ps1/);
     } else {
       for(const [module,content] of installed){
         const lines=content.split(/\r?\n/);
