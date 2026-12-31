@@ -16,7 +16,7 @@ $pending = foreach ($name in $names) {
 if ($pending) {
     if (!$ArchivePath) {
         $ArchivePath = Join-Path ([IO.Path]::GetTempPath()) "Windguild-$revision-$([guid]::NewGuid()).zip"
-        Invoke-WebRequest -UseBasicParsing "https://codeload.github.com/kq7v/Umbrella-API/zip/$revision" -OutFile $ArchivePath
+        Invoke-WebRequest -UseBasicParsing "https://codeload.github.com/PirucaxD/Umbrella-API/zip/$revision" -OutFile $ArchivePath
     }
     $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $ArchivePath).Path)
     try {
