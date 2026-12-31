@@ -1,6 +1,13 @@
 # Log
+
 Table to log.
 
-Log.Write(arg: any)
-  Writes a message to the console.
-  arg: Message to write
+## Write
+
+`Log.Write(arg):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **arg** | **`any`** | Message to write |
+
+Writes a message to the console.

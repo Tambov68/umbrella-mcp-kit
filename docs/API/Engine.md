@@ -1,40 +1,98 @@
 # Engine
+
 Table to work with game engine.
 
-Engine.IsInGame() -> boolean
-  Returns true if the game is in progress.
-Engine.IsShopOpen() -> boolean
-  Returns true if the shop is open.
-Engine.SetQuickBuy(item_name: string, [reset: boolean = true])
-  Add item to quick buy list.
-  item_name: The name of the item to quick buy. (e.g. blink, relic)
-  reset: Reset the quick buy list.
-Engine.RunScript(script: string, [contextPanel: string|UIPanel = "Dashboard"]) -> boolean
-  Run a JS script in the panorama context. Return true if the script was executed successfully. [JS documentation](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Panorama/Javascript)
-  script: The script to run.
-  contextPanel: The id of the panel or the panel itself to run the script in.
+## IsInGame
+
+`Engine.IsInGame():` **`boolean`**
+
+Returns `true` if the game is in progress.
+
+## IsShopOpen
+
+`Engine.IsShopOpen():` **`boolean`**
+
+Returns `true` if the shop is open.
+
+## SetQuickBuy
+
+`Engine.SetQuickBuy(item_name, [reset]):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **item\_name** | **`string`** | The name of the item to quick buy. (e.g. `blink`, `relic`) |
+| **reset ****`[?]`** | **`boolean`** | Reset the quick buy list. `(default: true)` |
+
+Add item to quick buy list.
+
+## RunScript
+
+`Engine.RunScript(script, [contextPanel]):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **script** | **`string`** | The script to run. |
+| **contextPanel ****`[?]`** | **`string`** \ | [**`UIPanel`**](UIPanel.md) | The id of the panel or the panel itself to run the script in. `(default: "Dashboard")` |
+
+Run a JS script in the panorama context. Return `true` if the script was executed\
+successfully. [JS\
+documentation](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Panorama/Javascript)
+
+#### Example
+
 ```lua
 -- in dota console, you should see "Hello from Lua!"
 Engine.RunScript("$.Msg('Hello from Lua!')");
 ```
-Engine.ExecuteCommand(command: string)
-  Execute a console command.
-  command: The command to execute.
+
+## ExecuteCommand
+
+`Engine.ExecuteCommand(command):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **command** | **`string`** | The command to execute. |
+
+Execute a console command.
+
+#### Example
+
 ```lua
 -- in dota chat, you should see "Hello from Lua!"
 Engine.ExecuteCommand("say \"Hello from Lua!\"");
 ```
-Engine.PlayVol(sound: string, [volume: number = 0.1])
-  Play a sound with a specific volume.
-  sound: The sound to play. Could find in sounds folder in pak01_dir.vpk file.
-  volume: The volume of the sound.
+
+## PlayVol
+
+`Engine.PlayVol(sound, [volume]):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **sound** | **`string`** | The sound to play. Could find in `sounds` folder in `pak01_dir.vpk` file. |
+| **volume ****`[?]`** | **`number`** | The volume of the sound. `(default: 0.1)` |
+
+Play a sound with a specific volume.
+
+#### Example
+
 ```lua
 -- play a sound with a volume of 0.5 (very loud)
 Engine.PlayVol("sounds/npc/courier/courier_acknowledge.vsnd_c", 0.5);
 ```
-Engine.CreateConfig(config_name: string, categories: {name: string, hero_ids: integer[], x: number, y: number, width: number, height: number}[])
-  Creates a new hero grid config.
-  config_name: The name of the config.
+
+## CreateConfig
+
+`Engine.CreateConfig(config_name, categories):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **config\_name** | **`string`** | The name of the config. |
+| **categories** | **`{name: string, hero_ids: integer[], x: number, y: number, width: number, height: number}[]`** |  |
+
+Creates a new hero grid config.
+
+#### Example
+
 ```lua
 Engine.CreateConfig("From lua", {
 {
@@ -55,59 +113,172 @@ Engine.CreateConfig("From lua", {
 }
 });
 ```
-Engine.GetCurrentConfigName() -> string
-  Returns the current hero grid config name
-Engine.SetNewGridConfig(config_name: string)
-  Set the new hero grid config by name
-  config_name: The name of the config to set
-Engine.LookAt(x: number, y: number)
-  Move camera to a specific position.
-Engine.CanAcceptMatch() -> boolean
-  Returns true if the player can accept the match.
-Engine.GetGameDirectory() -> string
-  Returns the current game directory. (e.g. dota 2 beta)
-Engine.GetCheatDirectory() -> string
-  Returns the current cheat directory.
-Engine.GetLevelName() -> string
-  Returns the current level name. (e.g. maps/hero_demo_main.vpk)
-Engine.GetLevelNameShort() -> string
-  Returns the current level name without the extension and folder. (e.g. hero_demo_main)
-Engine.AcceptMatch(state: integer)
-  Accept match.
-  state: DOTALobbyReadyState
-Engine.ConsoleColorPrintf(r: integer, g: integer, b: integer, [a: integer = 255], text: string)
-  Print a message to the dota console.
-  r: Red value.
-  g: Green value.
-  b: Blue value.
-  a: Alpha value.
-  text: Text to print.
-Engine.GetMMR() -> integer
-  Returns the current MMR.
-Engine.GetMMRV2() -> integer
-  Returns the current MMR. Works better than Engine.GetMMR. Must be called from the game thread. Ex: OnNetUpdateEx, OnGCMessage, not OnFrame or on initialization.
-Engine.ReloadScriptSystem()
-  Executes script system reload.
-Engine.ShowDotaWindow()
-  Brings the game window to the forefront if it is minimized. Use this function to make the game window the topmost window.
-Engine.IsInLobby() -> boolean
-  Returns true if the player is in a lobby.
-Engine.GetBuildVersion() -> string
-  Returns the cheat version.
-Engine.GetHeroIDByName(unitName: string) -> integer|nil
-  Returns hero ID by unit name.
-  unitName: Can be retrieved from NPC.GetUnitName
+
+## GetCurrentConfigName
+
+`Engine.GetCurrentConfigName():` **`string`**
+
+Returns the current hero grid config name
+
+## SetNewGridConfig
+
+`Engine.SetNewGridConfig(config_name):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **config\_name** | **`string`** | The name of the config to set |
+
+Set the new hero grid config by name
+
+## LookAt
+
+`Engine.LookAt(x, y):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **x** | **`number`** |  |
+| **y** | **`number`** |  |
+
+Move camera to a specific position.
+
+## CanAcceptMatch
+
+`Engine.CanAcceptMatch():` **`boolean`**
+
+Returns `true` if the player can accept the match.
+
+## GetGameDirectory
+
+`Engine.GetGameDirectory():` **`string`**
+
+Returns the current game directory. (e.g. `dota 2 beta`)
+
+## GetCheatDirectory
+
+`Engine.GetCheatDirectory():` **`string`**
+
+Returns the current cheat directory.
+
+## GetLevelName
+
+`Engine.GetLevelName():` **`string`**
+
+Returns the current level name. (e.g. `maps/hero_demo_main.vpk`)
+
+## GetLevelNameShort
+
+`Engine.GetLevelNameShort():` **`string`**
+
+Returns the current level name without the extension and folder. (e.g. `hero_demo_main`)
+
+## AcceptMatch
+
+`Engine.AcceptMatch(state):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **state** | **`integer`** | DOTALobbyReadyState |
+
+Accept match.
+
+## ConsoleColorPrintf
+
+`Engine.ConsoleColorPrintf(r, g, b, [a], text):` **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **r** | **`integer`** | Red value. |
+| **g** | **`integer`** | Green value. |
+| **b** | **`integer`** | Blue value. |
+| **a ****`[?]`** | **`integer`** | Alpha value. `(default: 255)` |
+| **text** | **`string`** | Text to print. |
+
+Print a message to the dota console.
+
+## GetMMR
+
+`Engine.GetMMR():` **`integer`**
+
+Returns the current MMR.
+
+## GetMMRV2
+
+`Engine.GetMMRV2():` **`integer`**
+
+Returns the current MMR. Works better than `Engine.GetMMR`.\
+Must be called from the game thread. Ex: OnNetUpdateEx, OnGCMessage, not OnFrame or on\
+initialization.
+
+## ReloadScriptSystem
+
+`Engine.ReloadScriptSystem():` **`nil`**
+
+Executes script system reload.
+
+## ShowDotaWindow
+
+`Engine.ShowDotaWindow():` **`nil`**
+
+Brings the game window to the forefront if it is minimized.\
+Use this function to make the game window the topmost window.
+
+## IsInLobby
+
+`Engine.IsInLobby():` **`boolean`**
+
+Returns `true` if the player is in a lobby.
+
+## GetBuildVersion
+
+`Engine.GetBuildVersion():` **`string`**
+
+Returns the cheat version.
+
+## GetHeroIDByName
+
+`Engine.GetHeroIDByName(unitName):` **`integer`** | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **unitName** | **`string`** | Can be retrieved from `NPC.GetUnitName` |
+
+Returns hero ID by unit name.
+
+#### Example
+
 ```lua
 local abaddonId = Engine.GetHeroIDByName( "npc_dota_hero_abaddon" )
 ```
-Engine.GetDisplayNameByUnitName(unitName: string) -> string|nil
-  Returns hero display name by unit name.
-  unitName: Can be retrieved from NPC.GetUnitName
+
+## GetDisplayNameByUnitName
+
+`Engine.GetDisplayNameByUnitName(unitName):` **`string`** | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **unitName** | **`string`** | Can be retrieved from `NPC.GetUnitName` |
+
+Returns hero display name by unit name.
+
+#### Example
+
 ```lua
 local nevermore_name = Engine.GetDisplayNameByUnitName( "npc_dota_hero_nevermore" )
 -- nevermore_name == "Shadow Fiend"
 ```
-Engine.GetHeroNameByID(heroID: integer) -> string|nil
-  Returns hero name by ID.
-Engine.GetUIState() -> Enum.UIState
-  Returns current UI state.
+
+## GetHeroNameByID
+
+`Engine.GetHeroNameByID(heroID):` **`string`** | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **heroID** | **`integer`** |  |
+
+Returns hero name by ID.
+
+## GetUIState
+
+`Engine.GetUIState():` [**`Enum.UIState`**](Enums.md#enum.uistate)
+
+Returns current UI state.

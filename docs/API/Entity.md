@@ -1,19 +1,73 @@
 # Entity
-Table to work with CEntity. CEntity is base class for all entities in the game e.g. CNPC, Hero, CPlayer, CAbility
 
-Entity.IsEntity(entity: CEntity) -> boolean
-  Returns true if the entity is in entity list. Search in unordered set.
-Entity.IsNPC(entity: CEntity) -> boolean
-  Returns true if the entity is in NPC list. Search in unordered set.
-Entity.IsHero(entity: CEntity) -> boolean
-  Returns true if the entity is in hero list. Search in unordered set.
-Entity.IsPlayer(entity: CEntity) -> boolean
-  Returns true if the entity is in player list. Search in unordered set.
-Entity.IsAbility(entity: CEntity) -> boolean
-  Returns true if the entity is in ability list. Search in unordered set. Item is ability.
-Entity.Get(index: integer) -> CEntity|nil
-  ! Not the same as Entities.Get(index). See example.
-  Returns entity by game index.
+Table to work with `CEntity`.
+
+**`CEntity`** is base class for all entities in the game e.g. **`CNPC`**, **`Hero`**, **`CPlayer`**, **`CAbility`**
+
+## IsEntity
+
+`Entity.IsEntity(entity):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entity is in entity list. Search in unordered set.
+
+## IsNPC
+
+`Entity.IsNPC(entity):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entity is in NPC list. Search in unordered set.
+
+## IsHero
+
+`Entity.IsHero(entity):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entity is in hero list. Search in unordered set.
+
+## IsPlayer
+
+`Entity.IsPlayer(entity):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entity is in player list. Search in unordered set.
+
+## IsAbility
+
+`Entity.IsAbility(entity):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entity is in ability list. Search in unordered set. Item is ability.
+
+## Get
+
+Not the same as Entities.Get(index). See example.
+
+`Entity.Get(index):` [**`CEntity`**](Entity.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **index** | **`integer`** |  |
+
+Returns entity by game index.
+
+#### Example
+
 ```lua
 -- get_by_index.lua
 local hero = Heroes.GetLocal();
@@ -21,24 +75,100 @@ local index = Entity.GetIndex(hero);
 local entity_by_index = Entity.Get(index);
 assert(hero == entity_by_index, "Entity.Get() is broken!"); -- true
 ```
-Entity.GetIndex(entity: CEntity) -> integer
-  Returns game index of entity.
-Entity.GetClassName(entity: CEntity) -> string
-  Returns the entity's class name.
-Entity.GetUnitName(entity: CEntity) -> string
-  Returns the entity's name.
-Entity.GetUnitDesignerName(entity: CEntity) -> string
-  Returns the entity's designerName field.
-Entity.GetTeamNum(entity: CEntity) -> Enum.TeamNum
-  Returns the entity's team number.
-Entity.IsSameTeam(entity1: CEntity, entity2: CEntity) -> boolean
-  Returns true if the entities are in the same team.
-Entity.GetAbsOrigin(entity: CEntity) -> Vector
-  Returns the entity's position.
-Entity.GetNetOrigin(entity: CEntity) -> Vector
-  Returns the entity's net position.
-Entity.GetRotation(entity: CEntity) -> Angle
-  Returns the entity's rotation.
+
+## GetIndex
+
+`Entity.GetIndex(entity):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns game index of entity.
+
+## GetClassName
+
+`Entity.GetClassName(entity):` **`string`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's class name.
+
+## GetUnitName
+
+`Entity.GetUnitName(entity):` **`string`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's name.
+
+## GetUnitDesignerName
+
+`Entity.GetUnitDesignerName(entity):` **`string`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's designerName field.
+
+## GetTeamNum
+
+`Entity.GetTeamNum(entity):` [**`Enum.TeamNum`**](Enums.md#enum.teamnum)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's team number.
+
+## IsSameTeam
+
+`Entity.IsSameTeam(entity1, entity2):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity1** | [**`CEntity`**](Entity.md) |  |
+| **entity2** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entities are in the same team.
+
+## GetAbsOrigin
+
+`Entity.GetAbsOrigin(entity):` [**`Vector`**](Vector.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's position.
+
+## GetNetOrigin
+
+`Entity.GetNetOrigin(entity):` [**`Vector`**](Vector.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's net position.
+
+## GetRotation
+
+`Entity.GetRotation(entity):` [**`Angle`**](Angle.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's rotation.
+
+#### Example
+
 ```lua
 -- forward_pos.lua
 return {
@@ -61,37 +191,127 @@ return {
     end
 }
 ```
-Entity.GetAbsOriginXYZ(entity: CEntity) -> number, number, number
-  Returns the entity's position as three numbers (zero allocation).
-Entity.GetRotationPYR(entity: CEntity) -> number, number, number
-  Returns the entity's rotation as three numbers (zero allocation).
-Entity.IsAlive(entity: CEntity) -> boolean
-  Returns true if the entity is alive.
-Entity.IsDormant(entity: CEntity) -> boolean
-  Returns true if the entity is not visible to the local player.
-Entity.GetHealth(entity: CEntity) -> integer
-  Returns the entity's health.
-Entity.GetMaxHealth(entity: CEntity) -> integer
-  Returns the entity's max health.
-Entity.GetOwner(entity: CEntity) -> CEntity|nil
-  Returns the entity's owner or nil if the entity has no owner. e.g. for CPlayer -> npc_dota_hero_ember_spirit -> npc_dota_hero_ember_spirit_fire_remnant ownership chain Entity.GetOwner(remnant) will return Ember Spirit's entity.
-Entity.OwnedBy(entity: CEntity, owner: CEntity) -> boolean
-  Returns true if the entity is owned by another entity-owner. It will check the first owner only.
-  entity: - entity to check
-  owner: - owner for comparison
-Entity.RecursiveGetOwner(entity: CEntity) -> CEntity|nil
-  Returns the entity's last owner. e.g. for CPlayer -> npc_dota_hero_ember_spirit -> npc_dota_hero_ember_spirit_fire_remnant ownership chain Entity.GetOwner(remnant) will return CPlayer.
-Entity.RecursiveOwnedBy(entity: CEntity, owner: CEntity) -> boolean
-  Returns true if the entity is owned by another entity-owner. It will check the whole ownership chain.
-  entity: entity to check
-  owner: owner for comparison
-Entity.GetHeroesInRadius(entity: CEntity, radius: number, [teamType: Enum.TeamType = TEAM_ENEMY], [omitIllusions: boolean = false], [omitDormant: boolean = true]) -> CHero[]
-  Returns an array of all alive and visible heroes in radius of the entity. Exclude illusion.
-  entity: entity to get position
-  radius: radius to search around
-  teamType: relative to the entity
-  omitIllusions: true if you want to get table without illusions
-  omitDormant: true if you want to get table without dormant units
+
+## GetAbsOriginXYZ
+
+`Entity.GetAbsOriginXYZ(entity):` **`number`**, **`number`**, **`number`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's position as three numbers (zero allocation).
+
+## GetRotationPYR
+
+`Entity.GetRotationPYR(entity):` **`number`**, **`number`**, **`number`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's rotation as three numbers (zero allocation).
+
+## IsAlive
+
+`Entity.IsAlive(entity):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entity is alive.
+
+## IsDormant
+
+`Entity.IsDormant(entity):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns `true` if the entity is not visible to the local player.
+
+## GetHealth
+
+`Entity.GetHealth(entity):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's health.
+
+## GetMaxHealth
+
+`Entity.GetMaxHealth(entity):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's max health.
+
+## GetOwner
+
+`Entity.GetOwner(entity):` [**`CEntity`**](Entity.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's owner or `nil` if the entity has no owner.\ e.g. for **`CPlayer`** -> `npc_dota_hero_ember_spirit` -> `npc_dota_hero_ember_spirit_fire_remnant`\
+ownership chain `Entity.GetOwner(remnant)` will return Ember Spirit's entity.
+
+## OwnedBy
+
+`Entity.OwnedBy(entity, owner):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | - entity to check |
+| **owner** | [**`CEntity`**](Entity.md) | - owner for comparison |
+
+Returns `true` if the entity is owned by another entity-owner. It will check the first owner only.
+
+## RecursiveGetOwner
+
+`Entity.RecursiveGetOwner(entity):` [**`CEntity`**](Entity.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) |  |
+
+Returns the entity's last owner.\ e.g. for **`CPlayer`** -> `npc_dota_hero_ember_spirit` -> `npc_dota_hero_ember_spirit_fire_remnant`\
+ownership chain `Entity.GetOwner(remnant)` will return **`CPlayer`**.
+
+## RecursiveOwnedBy
+
+`Entity.RecursiveOwnedBy(entity, owner):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to check |
+| **owner** | [**`CEntity`**](Entity.md) | owner for comparison |
+
+Returns `true` if the entity is owned by another entity-owner. It will check the whole ownership chain.
+
+## GetHeroesInRadius
+
+`Entity.GetHeroesInRadius(entity, radius, [teamType], [omitIllusions], [omitDormant]):` [**`CHero[]`**](Hero.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to get position |
+| **radius** | **`number`** | radius to search around |
+| **teamType ****`[?]`** | [**`Enum.TeamType`**](Enums.md#enum.teamtype) | relative to the entity `(default: TEAM_ENEMY)` |
+| **omitIllusions ****`[?]`** | **`boolean`** | `true` if you want to get table without illusions `(default: false)` |
+| **omitDormant ****`[?]`** | **`boolean`** | `true` if you want to get table without dormant units `(default: true)` |
+
+Returns an array of all alive and visible heroes in radius of the entity. Exclude illusion.
+
+#### Example
+
 ```lua
 local hero = Heroes.GetLocal()
 -- get all enemy heroes in 1200 radius
@@ -101,13 +321,23 @@ for i = 1, #heroes_around do
 	Log.Write(NPC.GetUnitName(hero) .. " is near!");
 end
 ```
-Entity.GetUnitsInRadius(entity: CEntity, radius: number, [teamType: Enum.TeamType = TEAM_ENEMY], [omitIllusions: boolean = false], [omitDormant: boolean = true]) -> CNPC[]
-  Returns an array of all alive and visible NPCs in radius of the entity.
-  entity: entity to get position
-  radius: radius to search around
-  teamType: relative to the entity
-  omitIllusions: true if you want to get table without illusions
-  omitDormant: true if you want to get table without dormant units
+
+## GetUnitsInRadius
+
+`Entity.GetUnitsInRadius(entity, radius, [teamType], [omitIllusions], [omitDormant]):` [**`CNPC[]`**](NPC.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to get position |
+| **radius** | **`number`** | radius to search around |
+| **teamType ****`[?]`** | [**`Enum.TeamType`**](Enums.md#enum.teamtype) | relative to the entity `(default: TEAM_ENEMY)` |
+| **omitIllusions ****`[?]`** | **`boolean`** | `true` if you want to get table without illusions `(default: false)` |
+| **omitDormant ****`[?]`** | **`boolean`** | `true` if you want to get table without dormant units `(default: true)` |
+
+Returns an array of all alive and visible NPCs in radius of the entity.
+
+#### Example
+
 ```lua
 local hero = Heroes.GetLocal()
 -- get all ally NPCs in 1200 radius
@@ -117,12 +347,23 @@ for i = 1, #units_around do
 	Log.Write(NPC.GetUnitName(unit) .. " is near!");
 end
 ```
-Entity.GetTreesInRadius(entity: CEntity, radius: number, [active: boolean = true]) -> CTree[]
-  ! Active means that tree is not destroyed.
-  Returns an array of all not temporary trees in radius of the entity.
-  entity: entity to get position
-  radius: radius to search around
-  active: true if you want to get table with active trees only, otherwise for inactive trees
+
+## GetTreesInRadius
+
+Active means that tree is not destroyed.
+
+`Entity.GetTreesInRadius(entity, radius, [active]):` [**`CTree[]`**](Tree.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to get position |
+| **radius** | **`number`** | radius to search around |
+| **active ****`[?]`** | **`boolean`** | `true` if you want to get table with active trees only, otherwise for inactive trees `(default: true)` |
+
+Returns an array of all not temporary trees in radius of the entity.
+
+#### Example
+
 ```lua
 local hero = Heroes.GetLocal()
 -- get all trees in 400 radius
@@ -132,11 +373,22 @@ for i = 1, #trees_around do
 	Log.Write(Entity.GetClassName(tree) .. " is near!");
 end
 ```
-Entity.GetTempTreesInRadius(entity: CEntity, radius: number) -> CTree[]
-  ! Temporary trees are trees planted by abilities or items.
-  Returns an array of all temporary trees in radius of the entity.
-  entity: entity to get position
-  radius: radius to search around
+
+## GetTempTreesInRadius
+
+Temporary trees are trees planted by abilities or items.
+
+`Entity.GetTempTreesInRadius(entity, radius):` \[**`CTree\[]`**]\(Tree.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to get position |
+| **radius** | **`number`** | radius to search around |
+
+Returns an array of all temporary trees in radius of the entity.
+
+#### Example
+
 ```lua
 local hero = Heroes.GetLocal()
 -- get all trees in 400 radius
@@ -146,23 +398,53 @@ for i = 1, #trees_around do
 	Log.Write(Entity.GetClassName(tree) .. " is near!");
 end
 ```
-Entity.IsControllableByPlayer(entity: CEntity, playerId: integer) -> boolean
-  Returns true if entity is controllable by player.
-  entity: entity to check
-  playerId: player id
-Entity.GetRoshanHealth() -> integer
-  Returns Roshan's health. Onyly works in unsafe mode.
-Entity.GetForwardPosition(entity: CEntity, distance: number) -> Vector
-  Returns position in front of entity or (0,0,0) if entity is invalid.
-  entity: entity to get position
-  distance: distance to move forward
-Entity.GetClassID(entity: CEntity) -> integer
-  Returns entity class id. Could be as a optimized way to check entity type.
-  entity: entity to get class id
-Entity.GetField(entity: CEntity, fieldName: string, [dbgPrint: boolean = false]) -> any
-  Returns value of the field.
-  entity: entity to get field from
-  fieldName: field name
-  dbgPrint: print possible errors
-Entity.SetField(entity: CEntity, fieldName: string, value: any, [dbgPrint: boolean = false]) -> boolean
-  Локальная запись поддерживаемого скалярного поля без вызова обработчиков движка. nil очищает ссылку на сущность. Строки и массивы не поддерживаются.
+
+## IsControllableByPlayer
+
+`Entity.IsControllableByPlayer(entity, playerId):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to check |
+| **playerId** | **`integer`** | player id |
+
+Returns `true` if entity is controllable by player.
+
+## GetRoshanHealth
+
+`Entity.GetRoshanHealth():` **`integer`**
+
+Returns Roshan's health. Onyly works in unsafe mode.
+
+## GetForwardPosition
+
+`Entity.GetForwardPosition(entity, distance):` [**`Vector`**](Vector.md)
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to get position |
+| **distance** | **`number`** | distance to move forward |
+
+Returns position in front of entity or (0,0,0) if entity is invalid.
+
+## GetClassID
+
+`Entity.GetClassID(entity):` **`integer`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to get class id |
+
+Returns entity class id. Could be as a optimized way to check entity type.
+
+## GetField
+
+`Entity.GetField(entity, fieldName, [dbgPrint]):` **`any`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **entity** | [**`CEntity`**](Entity.md) | entity to get field from |
+| **fieldName** | **`string`** | field name |
+| **dbgPrint ****`[?]`** | **`boolean`** | print possible errors `(default: false)` |
+
+Returns value of the field.

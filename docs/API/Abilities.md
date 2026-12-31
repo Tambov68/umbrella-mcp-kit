@@ -1,13 +1,35 @@
 # Abilities
+
 Table to work with ability list.
 
-Abilities.Count() -> integer
-  Return size of ability list.
-Abilities.Get(index: integer) -> CAbility|nil
-  Return ability by index in cheat list. Not the same as in-game index.
-  index: Index of ability in cheat list.
-Abilities.GetAll() -> CAbility[]
-  Return all abilities in cheat list.
-Abilities.Contains(ability: CAbility) -> boolean
-  Check ability in cheat list.
-  ability: Ability to check.
+## Count
+
+`Abilities.Count():` **`integer`**
+
+Return size of ability list.
+
+## Get
+
+`Abilities.Get(index):` [**`CAbility`**](Ability.md) | **`nil`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **index** | **`integer`** | Index of ability in cheat list. |
+
+Return ability by index in cheat list. Not the same as in-game index.
+
+## GetAll
+
+`Abilities.GetAll():` [**`CAbility[]`**](Ability.md)
+
+Return all abilities in cheat list.
+
+## Contains
+
+`Abilities.Contains(ability):` **`boolean`**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **ability** | [**`CAbility`**](Ability.md) | Ability to check. |
+
+Check ability in cheat list.
