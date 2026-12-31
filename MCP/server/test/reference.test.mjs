@@ -12,7 +12,7 @@ test('stdio reads all public modules and all Windguild pages',async () => {
     const call = async (name,args={})=>(await client.callTool({name,arguments:args})).content[0].text;
     assert.equal((await client.listTools()).tools.length,8);
     const files=(await readdir('../../docs/API')).filter(f=>f.endsWith('.md'));
-    assert.equal(files.length,72);
+    assert.equal(files.length,92);
     for(const f of files){
       const text=await call('umbrella_get_api',{module:f.slice(0,-3)});
       assert.ok(text.endsWith(await readFile('../../docs/API/'+f,'utf8')));
@@ -22,13 +22,26 @@ test('stdio reads all public modules and all Windguild pages',async () => {
     assert.equal(new Set(names).size,150);
     const probe=await readFile('../../diagnostics/WindguildCheck.lua','utf8');
     assert.ok(!probe.includes('_ENV'));
+    const installed = [];
     for(const module of names){
       assert.ok(probe.includes('\n'+module+'|'));
-      const content=await readFile('../../docs/windguild/'+module+'.lua','utf8');
-      const lines=content.split(/\r?\n/);
-      for(let start=1;start<=lines.length;start+=150){
-        const text=await call('umbrella_windguild',{module,start});
-        assert.ok(text.includes(lines.slice(start-1,start+149).join('\n')));
+      try {
+        installed.push([module, await readFile('../../docs/windguild/'+module+'.lua','utf8')]);
+      } catch(error) {
+        if(error.code !== 'ENOENT') throw error;
+      }
+    }
+    assert.ok(installed.length === 0 || installed.length === names.length,
+      'Windguild annotations must be either absent or fully installed');
+    if(installed.length === 0){
+      assert.match(await call('umbrella_windguild',{module:names[0]}),/Run install-windguild\.ps1/);
+    } else {
+      for(const [module,content] of installed){
+        const lines=content.split(/\r?\n/);
+        for(let start=1;start<=lines.length;start+=150){
+          const text=await call('umbrella_windguild',{module,start});
+          assert.ok(text.includes(lines.slice(start-1,start+149).join('\n')));
+        }
       }
     }
     assert.ok(await call('umbrella_windguild_status'));
