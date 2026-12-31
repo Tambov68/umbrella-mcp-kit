@@ -1,6 +1,6 @@
 # Windguild reference and optional client check
 
-The checked-in API snapshot contains 92 pages: 90 from [Umbrella API v2.0](https://uczone.gitbook.io/api-v2.0) and the kit-specific `GameCoordinator.md` and `Guide.md`. The separate [Windguild index](../windguild/INDEX.md) lists 150 annotations from [kq7v/Umbrella-API at b768e79](https://github.com/kq7v/Umbrella-API/tree/b768e793e7038574dce91313f58283147c3fa3c8). They describe observed interfaces and may include inferred names. Keep these third-party annotations out of the client scripts directory.
+The checked-in API snapshot contains 92 pages: 90 from [Umbrella API v2.0](https://uczone.gitbook.io/api-v2.0) and the kit-specific `GameCoordinator.md` and `Guide.md`. The separate [Windguild index](../windguild/INDEX.md) lists 150 annotations from [PirucaxD/Umbrella-API at b768e79](https://github.com/PirucaxD/Umbrella-API/tree/b768e793e7038574dce91313f58283147c3fa3c8), whose files are verified against the checked-in SHA-256 manifest. They describe observed interfaces and may include inferred names. Keep these third-party annotations out of the client scripts directory.
 
 ## Installation
 
