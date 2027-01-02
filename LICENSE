@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This project includes components from:
-
-- qMCP Runtime Bridge (by qfun, nie, oO)
-  License: See MCP/runtime/qmcp/ directory
-
-- qLocalizer Library (by qfun)
-  License: Bundled with scripts, see library header
-
-- Umbrella API Documentation
-  Source: Umbrella platform official documentation

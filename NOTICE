@@ -1,0 +1,13 @@
+Umbrella MCP Kit
+Third-party components
+
+This project includes components from:
+
+- qMCP Runtime Bridge (by qfun, nie, oO)
+  License: See MCP/runtime/qmcp/ directory
+
+- qLocalizer Library (by qfun)
+  License: Bundled with scripts, see library header
+
+- Umbrella API Documentation
+  Source: Umbrella platform official documentation

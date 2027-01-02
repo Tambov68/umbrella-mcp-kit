@@ -332,6 +332,8 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for gu
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
+Third-party components and their licenses are listed in [NOTICE](NOTICE).
+
 ---
 
 ## 🙏 Acknowledgments
